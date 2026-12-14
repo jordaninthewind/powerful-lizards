@@ -18,7 +18,6 @@ export default function WhereToBuyPage() {
     <PortfolioLayout
       title="Where to Buy"
       lede="Find Tulsi & Friends creatures in person at these San Francisco shops."
-      customRequest
     >
       <ul className="pf-stores">
         {STORES.map(store => (

@@ -5,6 +5,7 @@ export default function ContactPage() {
     <PortfolioLayout
       title="Contact"
       customRequest
+      centerCustomRequest
     >
       <dl className="pf-contact">
         <div>

@@ -19,8 +19,7 @@ export function SiteFooter() {
         </nav>
         <hr className="pf-footer-rule" />
         <p className="pf-footer-legal">
-          © {new Date().getFullYear()} Anna Brown · Handmade in the Bay Area ·{' '}
-          <a href="mailto:anna@tulsiandfriends.com">anna@tulsiandfriends.com</a>
+          © {new Date().getFullYear()} Anna Brown
         </p>
       </div>
     </footer>

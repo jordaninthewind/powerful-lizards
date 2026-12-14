@@ -347,6 +347,14 @@
   line-height: 1.6;
 }
 
+.pf-cta--center {
+  text-align: center;
+}
+
+.pf-cta--center .pf-cta-text {
+  margin-inline: auto;
+}
+
 /* ── Footer: centered title, links spread across, rule, small legal line ── */
 .pf-footer {
   color: var(--pf-text);

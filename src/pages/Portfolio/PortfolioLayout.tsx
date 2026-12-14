@@ -15,10 +15,12 @@ interface PortfolioLayoutProps {
   notes?: { term: string; text: string }[];
   works?: Work[];
   customRequest?: boolean;
+  /** Center the Custom Lizards block instead of left-aligning it */
+  centerCustomRequest?: boolean;
   children?: ReactNode;
 }
 
-export function PortfolioLayout({ title, lede, statement, notes, works, customRequest, children }: PortfolioLayoutProps) {
+export function PortfolioLayout({ title, lede, statement, notes, works, customRequest, centerCustomRequest, children }: PortfolioLayoutProps) {
   return (
     <div className="pf-root">
       <SiteNav />
@@ -57,7 +59,7 @@ export function PortfolioLayout({ title, lede, statement, notes, works, customRe
         {children}
 
         {customRequest && (
-          <section className="pf-cta" aria-labelledby="pf-cta-title">
+          <section className={`pf-cta${centerCustomRequest ? ' pf-cta--center' : ''}`} aria-labelledby="pf-cta-title">
             <h2 id="pf-cta-title" className="pf-cta-title">Custom Lizards</h2>
             <p className="pf-cta-text">
               Build your own salamander sage!
