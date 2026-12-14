@@ -1,0 +1,149 @@
+export interface Work {
+  src: string;
+  alt: string;
+  title: string;
+  detail: string;
+}
+
+export interface Category {
+  slug: string;
+  label: string;
+  blurb?: string;
+  works: Work[];
+  /** Short labelled notes shown under the blurb */
+  notes?: { term: string; text: string }[];
+  /** Show the "Request a custom lizard" link under this gallery */
+  customRequest?: boolean;
+}
+
+const SAGE_GATHERING: Work = {
+  src: '/assets/portfolio/sage-gathering.jpg',
+  alt: 'A crowd of glazed ceramic salamander sages in tall hats and painted robes',
+  title: 'The Gathering',
+  detail: 'Glazed stoneware',
+};
+
+const g = (file: string) => `/assets/portfolio/gallery/${file}.jpg`;
+
+const work = (file: string, title: string, alt: string, detail = 'Glazed stoneware'): Work => ({
+  src: g(file),
+  alt,
+  title,
+  detail,
+});
+
+const SAGE_FLOWER_MOSS = work('sage-flower-moss', 'Sage with Flower',
+  'A red-faced salamander sage in a polka-dot robe and swirled hat, holding a flower on a mossy stump');
+const SAGE_TRIO = work('sage-trio', 'Three Sages',
+  'Three small salamander sages in blue, plum and pink robes standing on moss');
+const TALL_STAR_SAGE = work('tall-star-sage', 'Tall Star Sage',
+  'A tall salamander sage in a lavender robe with gold stars, standing in a bed of tiny leaves');
+const PANGOLIN_AND_NEWT = work('pangolin-and-newt', 'Pangolin & Newt',
+  'A ceramic pangolin beside a tiny newt sage on a lichen-covered rock');
+const THREE_CATS = work('three-cats', 'Three Cats',
+  'Three ceramic cats, ginger, black and white, each wearing a collar with a red heart');
+const TABBY_CAT = work('tabby-cat', 'Tabby Cat',
+  'A grey striped ceramic cat curled up, wearing a purple collar with a red heart');
+const RACCOON_SAGE = work('raccoon-sage', 'Raccoon Sage',
+  'A ceramic raccoon in a lime-green starry robe and tall hat, holding a heart');
+const MOUSE_ON_CHEESE = work('mouse-on-cheese', 'Mouse on Cheese',
+  'A tiny grey ceramic mouse sitting on a round of pink cheese');
+const MOUSE_WITH_FLOWER = work('mouse-with-flower', 'Mouse with Flower',
+  'A grey ceramic mouse with pink ears holding a large red flower');
+const MOUSE_PAIR = work('mouse-pair', 'Mouse Pair',
+  'Two ceramic mice in blue and pink robes, one holding a tulip and one a butterfly');
+const MOUSE_TRIO = work('mouse-trio', 'Mouse Trio',
+  'Three small grey ceramic mice holding hearts');
+const DUCK_PAIR = work('duck-pair', 'Duck Pair',
+  'Two ceramic ducks wearing knitted-look scarves, side by side');
+const GOOSE_FAMILY = work('goose-family', 'Goose Family',
+  'Two white ceramic geese in sweaters with three yellow goslings');
+const GOOSE_RING_DISH = work('goose-ring-dish', 'Goose Ring Dish',
+  'A scalloped green ring dish with a little goose in the middle and rings resting on it');
+const TOAD_WITH_BABIES = work('toad-with-babies', 'Toad with Babies',
+  'A cream ceramic toad with a heap of tiny colorful babies piled on its back');
+const BLUE_TOAD_PLAQUE = work('blue-toad-plaque', 'Blue Toad',
+  'A flat cream toad with a mass of tiny blue babies covering its back');
+const GREEN_TOAD_PLAQUE = work('green-toad-plaque', 'Green Toad',
+  'A flat green toad with a mass of tiny pink babies covering its back');
+const BLUE_TOAD_SIDE = work('blue-toad-side', 'Blue Toad, Side View',
+  'Side view of the cream toad with its back of tiny blue babies');
+
+export const MARKET_DISPLAY = {
+  src: g('market-display'),
+  alt: 'A market display of tiny ceramic sages and geese on moss, with a hand-painted Tulsi and Friends sign',
+};
+
+/** Home page grid: shown two across, so keep the count even */
+export const FEATURED_WORKS: Work[] = [
+  SAGE_FLOWER_MOSS,
+  GOOSE_FAMILY,
+  TOAD_WITH_BABIES,
+  MOUSE_PAIR,
+  TALL_STAR_SAGE,
+  THREE_CATS,
+  RACCOON_SAGE,
+  PANGOLIN_AND_NEWT,
+];
+
+export const CATEGORIES: Category[] = [
+  {
+    slug: 'salamander-sages',
+    label: 'Salamander Sages',
+    blurb:
+      'Small wizard protectors in tall hats and hand-painted robes, each inspired by a real creature. ' +
+      'They come in three kinds, and they look best together.',
+    notes: [
+      {
+        term: 'Lizard',
+        text: 'Inspired by the anole, a nimble dancer of leaps, balances and head-bobs, springing between leaves and twigs.',
+      },
+      {
+        term: 'Newt',
+        text: 'Inspired by the Eastern newt, born in the water, emerging onto land, and finally returning home to the water.',
+      },
+      {
+        term: 'Bearded Dragon',
+        text: 'Inspired by the bearded dragon, an affable creature known for its beautiful beard and sweet disposition.',
+      },
+    ],
+    works: [
+      SAGE_GATHERING,
+      SAGE_FLOWER_MOSS,
+      TALL_STAR_SAGE,
+      SAGE_TRIO,
+    ],
+    customRequest: true,
+  },
+  {
+    slug: 'birds',
+    label: 'Birds',
+    works: [GOOSE_FAMILY, DUCK_PAIR],
+  },
+  {
+    slug: 'mammals',
+    label: 'Mammals',
+    works: [
+      MOUSE_PAIR,
+      THREE_CATS,
+      RACCOON_SAGE,
+      TABBY_CAT,
+      MOUSE_WITH_FLOWER,
+      MOUSE_TRIO,
+      MOUSE_ON_CHEESE,
+      PANGOLIN_AND_NEWT,
+    ],
+  },
+  {
+    slug: 'toads',
+    label: 'Surinam Toads',
+    works: [TOAD_WITH_BABIES, BLUE_TOAD_PLAQUE, GREEN_TOAD_PLAQUE, BLUE_TOAD_SIDE],
+  },
+  {
+    slug: 'ring-dishes',
+    label: 'Ring Dishes',
+    works: [GOOSE_RING_DISH],
+  },
+];
+
+export const categoryPath = (slug: string) => `/regal-creatures/${slug}`;

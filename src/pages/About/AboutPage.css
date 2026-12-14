@@ -1,82 +1,78 @@
-.about-page {
-  position: relative;
-  min-height: calc(100dvh - var(--site-nav-h));
-  min-height: calc(100vh - var(--site-nav-h));
-  background: var(--ink);
-  overflow-x: hidden;
-  display: flex;
-  flex-direction: column;
-}
+/* About — photo beside the bio, market photo full width below (theme in PortfolioPage.css). */
 
-.about-page-bg {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-}
-
-.about-page-inner {
-  position: relative;
-  z-index: 1;
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  max-width: var(--container);
+.ab-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: var(--s-8);
+  align-items: start;
+  max-width: 1080px;
   margin: 0 auto;
-  padding: var(--s-6);
+}
+
+.ab-photo {
+  margin: 0;
+}
+
+.ab-photo img,
+.ab-market img {
+  display: block;
   width: 100%;
+  object-fit: cover;
 }
 
-.about-page .about-page-layout {
-  width: 100%;
-  max-width: 56rem;
-  margin-inline: auto;
+.ab-photo img {
+  aspect-ratio: 1206 / 1484;
 }
 
-.about-page .hp-get-in-touch {
-  margin: var(--s-5) 0 var(--s-3);
-  font-family: var(--font-hand);
-  font-size: clamp(24px, 3.5vw, 32px);
-  font-weight: 700;
-  color: var(--bone);
-  line-height: 1.2;
+.ab-caption {
+  margin: var(--s-3) 0 0;
+  font-size: 14px;
+  font-style: italic;
+  color: var(--pf-muted);
+  text-align: center;
 }
 
-.about-page .hp-about-text .hp-get-in-touch + .hp-about-contact {
-  margin-top: 0;
+
+.ab-text p {
+  margin: 0 0 var(--s-4);
+  font-size: 20px;
+  line-height: 1.75;
+  color: var(--pf-text);
 }
 
-@media (max-width: 900px) {
-  .about-page-inner {
-    padding: var(--s-5);
-  }
+.ab-text p:last-of-type {
+  margin-bottom: var(--s-6);
+}
 
-  .about-page .about-page-layout {
+.ab-name {
+  margin: 0 0 var(--s-4);
+  font-family: var(--pf-display);
+  font-weight: 800;
+  font-size: clamp(24px, 2.6vw, 30px);
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--pf-emerald);
+}
+
+.ab-contact {
+  text-align: left;
+  margin-inline: 0;
+}
+
+.ab-market {
+  grid-column: 1 / -1;
+  margin: var(--s-4) 0 0;
+}
+
+@media (max-width: 800px) {
+  .ab-layout {
     grid-template-columns: 1fr;
-    gap: var(--s-5);
-  }
-}
-
-@media (max-width: 600px) {
-  .about-page .about-page-layout .hp-about-img-col {
-    display: none;
+    gap: var(--s-6);
   }
 
-  .about-page .hp-about-text {
-    align-items: center;
-    text-align: center;
-  }
-
-  .about-page .hp-about-text p,
-  .about-page .hp-about-text h2 {
+  .ab-photo {
+    max-width: 440px;
+    width: 100%;
     margin-inline: auto;
-  }
-
-  .about-page .hp-get-in-touch {
-    text-align: center;
-  }
-
-  .about-page .hp-about-contact {
-    align-items: center;
   }
 }

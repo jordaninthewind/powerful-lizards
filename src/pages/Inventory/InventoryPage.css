@@ -1,354 +1,158 @@
-/* ── Page ── */
+/* Custom lizard request — portfolio theme (colors, fonts and buttons come
+   from .pf-root in Portfolio/PortfolioPage.css). Sections alternate white
+   and the cream tint; titles are centered in burgundy. */
+
 .inv-page {
-  min-height: 100vh;
   overflow-x: hidden;
 }
 
-/* Full-bleed section bands — inner wrappers keep max-width */
 .inv-intro,
 .inv-sages,
 .inv-colors,
 .inv-customize,
-.inv-reference,
-.inv-footer {
+.inv-reference {
   width: 100%;
+  padding: var(--s-8) var(--s-5);
 }
 
-/* ── Intro ── */
-.inv-intro {
-  background: var(--cream);
-  padding: var(--s-6) var(--s-6) var(--s-7);
+.inv-colors,
+.inv-reference {
+  background: var(--pf-blush);
 }
 
-.inv-intro-inner {
-  max-width: 1100px;
+.inv-intro-inner,
+.inv-sages-inner,
+.inv-colors-inner,
+.inv-reference-inner {
+  max-width: 1080px;
   margin: 0 auto;
 }
 
-.inv-intro-title,
-.inv-title {
-  font-family: var(--font-hand);
-  font-size: clamp(52px, 9vw, 104px);
-  font-weight: 700;
-  color: var(--ink);
+.inv-customize-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ── Titles ── */
+.inv-intro-title {
   margin: 0;
-  line-height: 1.1;
+  font-family: var(--pf-heading);
+  font-weight: 600;
+  font-size: clamp(34px, 5vw, 52px);
+  line-height: 1.15;
+  color: var(--pf-emerald);
+  text-align: center;
 }
 
 .inv-intro-desc {
-  font-family: var(--font-sans);
+  max-width: 60ch;
+  margin: var(--s-4) auto 0;
   font-size: 20px;
-  color: var(--ink-2);
-  line-height: 1.6;
-  margin: var(--s-4) 0 0;
-  max-width: 65ch;
-}
-
-/* ── Header ── */
-.inv-header {
+  line-height: 1.7;
+  color: var(--pf-text);
   text-align: center;
-  padding: var(--s-6) var(--s-6) var(--s-6);
 }
 
-.inv-title {
-  display: inline-block;
-  position: relative;
+.inv-intro {
+  padding-bottom: var(--s-6);
 }
 
-/* Brushstroke underline */
-.inv-title::after {
-  content: '';
-  display: block;
-  height: 3px;
-  background: var(--ink);
-  border-radius: 2px;
-  margin-top: 6px;
-  transform: rotate(-0.6deg) scaleX(1.04);
-  transform-origin: left center;
+.inv-section-title {
+  margin: 0 0 var(--s-6);
+  font-family: var(--pf-heading);
+  font-weight: 600;
+  font-size: clamp(26px, 3.2vw, 34px);
+  line-height: 1.2;
+  color: var(--pf-emerald);
+  text-align: center;
 }
 
-/* ── Sage gallery ── */
+/* ── Available sages: alternating photo / text rows ── */
 .inv-sages {
-  background: var(--bone);
-  padding: var(--s-6) var(--s-6) var(--s-7);
+  padding-top: var(--s-4);
 }
 
-.inv-sages-inner {
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-/* ── Alternating rows ── */
 .inv-list {
-  margin: 0;
+  display: grid;
+  gap: var(--s-7);
 }
 
 .inv-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  gap: var(--s-7);
+  align-items: center;
 }
 
-/* Flip: portrait goes right, text goes left */
 .inv-row[data-flip] .inv-portrait { order: 2; }
 .inv-row[data-flip] .inv-text     { order: 1; }
 
-/* ── Portrait block ── */
 .inv-portrait {
-  --inv-portrait-img-max: 300px;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 340px;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
+  background: var(--pf-blush);
 }
 
-.inv-motif {
-  position: absolute;
-  inset: 0;
-  opacity: 0.5;
-  pointer-events: none;
-}
-
-.inv-portrait-media {
-  position: relative;
-  z-index: 1;
-  width: 75%;
-  max-width: 75%;
-  max-height: var(--inv-portrait-img-max);
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.inv-portrait-media img {
-  width: 100%;
-  height: auto;
-  max-height: var(--inv-portrait-img-max);
-  object-fit: contain;
-  object-position: center;
-}
-
-.inv-status-badge {
-  position: absolute;
-  top: 20px;
-  left: 20px;
-}
-
-.inv-hand-label {
-  position: absolute;
-  bottom: 20px;
-  left: 20px;
-  font-family: var(--font-hand);
-  font-size: 28px;
-  line-height: 1;
-  transform: rotate(-3deg);
-  filter: drop-shadow(0 1px 2px rgba(255,248,232,0.5));
-}
-
-/* ── Text block ── */
 .inv-text {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: var(--s-7) var(--s-7);
-  gap: var(--s-2);
-  margin-bottom: var(--s-5);
-}
-
-.inv-num {
-  color: var(--ink-3);
+  gap: var(--s-3);
 }
 
 .inv-name {
-  font-family: var(--font-hand);
-  font-size: clamp(24px, 3.5vw, 28px);
-  font-weight: 700;
-  color: var(--ink);
   margin: 0;
-  line-height: 1.15;
+  font-family: var(--pf-heading);
+  font-weight: 600;
+  font-size: clamp(24px, 2.6vw, 30px);
+  line-height: 1.2;
+  color: var(--pf-emerald);
 }
 
 .inv-traits {
-  font-size: 16px;
-  color: var(--ink-2);
-  line-height: 1.7;
-  margin: var(--s-1) 0 0;
-  max-width: 34ch;
+  margin: 0;
+  max-width: 44ch;
+  font-size: 19px;
+  line-height: 1.75;
+  color: var(--pf-text);
 }
 
-.inv-cta {
-  display: flex;
-  align-items: center;
-  gap: var(--s-4);
-  margin-top: var(--s-3);
-}
-
-.inv-price {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 28px;
-  color: var(--ink);
-}
-
-/* ── Color swatches ── */
-.inv-colors {
-  background: var(--paper);
-  padding: var(--s-6) var(--s-6) var(--s-7);
-}
-
-.inv-colors-inner {
-  max-width: 1100px;
-  margin: 0 auto;
-}
-
-/* ── Customize form ── */
-.inv-customize {
-  background: var(--cream);
-  padding: var(--s-6) var(--s-6) var(--s-7);
-}
-
-.inv-customize-inner {
-  max-width: 1100px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-/* ── Reference sketches ── */
-.inv-reference {
-  background: var(--bone);
-  padding: var(--s-6) var(--s-6) var(--s-7);
-}
-
-.inv-reference-inner {
-  max-width: 1100px;
-  margin: 0 auto;
-}
-
-/* ── Instagram footer ── */
-.inv-footer {
-  background: var(--paper);
-  padding: var(--s-6) var(--s-6);
-}
-
-.inv-footer-inner {
-  max-width: 1100px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-/* Shared section headings (h1 intro title stays larger) */
-.inv-section-title {
-  font-family: var(--font-hand);
-  font-size: clamp(32px, 5vw, 48px);
-  font-weight: 700;
-  color: var(--ink);
-  margin: 0 0 var(--s-4);
-  line-height: 1.1;
-}
-
-/* Swatch grid in a framed card */
+/* ── Glaze colors ── */
 .inv-swatch-frame {
-  background: #fff;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--r-md);
-  padding: var(--s-3) var(--s-4);
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: var(--s-2) var(--s-2);
-  margin-bottom: var(--s-5);
-  box-shadow: var(--shadow-sm);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--s-4) var(--s-3);
+  padding: var(--s-5);
+  background: #FFFFFF;
+  border: 1px solid var(--pf-rule);
 }
 
 .inv-swatch {
   display: flex;
   flex-direction: column;
-  gap: var(--s-1);
+  align-items: center;
+  gap: var(--s-2);
   min-width: 0;
 }
 
 .inv-swatch-chip {
-  aspect-ratio: 1;
   width: 100%;
-  max-height: 48px;
-  border-radius: var(--r-sm);
-  border: 1px solid var(--border);
+  max-width: 56px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(2, 73, 68, 0.15);
 }
 
 .inv-swatch-name {
-  font-family: var(--font-sans);
-  font-size: 14px;
-  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--pf-text);
   text-align: center;
-  line-height: 1.4;
 }
 
-/* Download instruction — callout above species grid */
-.inv-download-note {
-  font-family: var(--font-sans);
-  font-size: 17px;
-  font-weight: 400;
-  color: var(--ink-2);
-  line-height: 1.55;
-  margin: 0 0 var(--s-5);
-  max-width: 42ch;
-}
-
-/* Species reference grid */
-.inv-species-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--s-6);
-  width: 100%;
-  margin: 0 auto;
-  justify-items: center;
-}
-
-.inv-species-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--s-3);
-  width: 100%;
-  max-width: 100%;
-}
-
-.inv-species-sketch {
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  background: var(--bone);
-  border: 2px solid var(--ink);
-  border-radius: var(--r-md);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  padding: var(--s-2);
-}
-
-.inv-species-img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center;
-  display: block;
-}
-
-.inv-species-name {
-  font-family: var(--font-hand);
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--ink);
-  text-align: center;
-  line-height: 1.2;
-}
-
-/* ── Sage customize form ── */
+/* ── Request form ── */
 .inv-form {
   width: 100%;
   max-width: 640px;
@@ -363,28 +167,22 @@
 }
 
 .inv-form-legend {
-  padding: 0;
   width: 100%;
+  padding: 0;
 }
 
 .inv-form-instructions {
-  font-family: var(--font-sans);
-  font-size: 17px;
-  font-weight: 400;
-  color: var(--ink);
-  line-height: 1.55;
-  margin: 0 0 var(--s-5);
-}
-
-.inv-form-instructions-lead {
-  font-size: 21px;
-  font-weight: 700;
-  margin: 0 0 var(--s-3);
+  margin: 0 0 var(--s-6);
+  padding: var(--s-5) var(--s-5) var(--s-5) var(--s-6);
+  background: var(--pf-blush);
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--pf-text);
 }
 
 .inv-form-instructions-list {
   margin: 0;
-  padding-left: 1.35em;
+  padding-left: 1.1em;
 }
 
 .inv-form-instructions-list li {
@@ -395,25 +193,25 @@
   margin-bottom: 0;
 }
 
-.inv-form-instructions a {
-  color: var(--primary);
-  font-weight: 600;
-  text-underline-offset: 2px;
+.inv-form-instructions-list li::marker {
+  color: var(--pf-bronze);
 }
 
-.inv-form-instructions a:hover {
-  text-decoration: underline;
+.inv-form-instructions a {
+  color: var(--pf-burgundy);
+  font-weight: 600;
+  text-underline-offset: 3px;
 }
 
 .inv-form-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: var(--s-3);
-  margin-bottom: var(--s-3);
+  gap: var(--s-4);
+  margin-bottom: var(--s-4);
 }
 
 .inv-form-field {
-  margin-bottom: var(--s-3);
+  margin-bottom: var(--s-4);
 }
 
 .inv-form-grid .inv-form-field {
@@ -426,7 +224,7 @@
   text-transform: none;
   letter-spacing: normal;
   font-size: 12px;
-  opacity: 0.75;
+  opacity: 0.8;
 }
 
 .inv-form-select {
@@ -435,20 +233,37 @@
 
 .inv-form-textarea {
   width: 100%;
+  min-height: 140px;
   resize: vertical;
-  font-family: var(--font-sans);
-  font-size: 14px;
-  min-height: 120px;
+  font-size: 15px;
 }
 
 .inv-form-file {
   display: block;
   width: 100%;
-  max-width: 100%;
-  font-family: var(--font-sans);
+  font-family: var(--pf-sans);
   font-size: 14px;
-  color: var(--ink);
+  color: var(--pf-text);
   cursor: pointer;
+}
+
+.inv-form-file::file-selector-button {
+  margin-right: var(--s-3);
+  padding: 8px 14px;
+  border: 1px solid var(--pf-burgundy);
+  border-radius: 3px;
+  background: #FFFFFF;
+  color: var(--pf-burgundy);
+  font-family: var(--pf-sans);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.inv-form-hint {
+  margin: var(--s-2) 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--pf-muted);
 }
 
 .inv-form-glazes {
@@ -456,14 +271,6 @@
   margin: 0 0 var(--s-3);
   padding: 0;
   min-width: 0;
-}
-
-.inv-form-hint {
-  font-family: var(--font-sans);
-  font-size: 14px;
-  color: var(--ink-2);
-  line-height: 1.5;
-  margin: 0 0 var(--s-3);
 }
 
 .inv-form-glaze-list {
@@ -479,22 +286,20 @@
   display: flex;
   align-items: center;
   gap: var(--s-2);
-  font-family: var(--font-sans);
   font-size: 14px;
-  color: var(--ink);
+  color: var(--pf-text);
   cursor: pointer;
-  line-height: 1.3;
 }
 
 .inv-form-glaze-label input {
-  flex-shrink: 0;
   width: 16px;
   height: 16px;
-  accent-color: var(--primary);
+  accent-color: var(--pf-burgundy);
 }
 
 .inv-form-actions {
-  margin-top: var(--s-4);
+  margin-top: var(--s-5);
+  text-align: center;
 }
 
 .inv-form[role='status'] {
@@ -502,118 +307,115 @@
 }
 
 .inv-form-success {
-  font-family: var(--font-sans);
-  font-size: 17px;
-  font-weight: 600;
-  color: var(--ink);
-  line-height: 1.5;
-  margin: 0 auto;
   max-width: 42ch;
+  margin: 0 auto;
+  font-family: var(--pf-heading);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--pf-accent);
   text-align: center;
 }
 
-/* Instagram follow link in footer */
-.inv-instagram {
+/* ── Reference sketches ── */
+.inv-download-note {
+  max-width: 52ch;
+  margin: calc(-1 * var(--s-4)) auto var(--s-6);
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--pf-text);
+  text-align: center;
+}
+
+.inv-species-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-6);
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.inv-species-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.inv-species-sketch {
   width: 100%;
-  max-width: 640px;
-  margin: 0;
-  text-align: center;
-  color: var(--ink-2);
-}
-
-.inv-instagram-link svg {
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
-}
-
-.inv-instagram-link {
-  display: inline-flex;
-  flex-wrap: wrap;
+  aspect-ratio: 3 / 4;
+  padding: var(--s-3);
+  background: #FFFFFF;
+  border: 1px solid var(--pf-rule);
+  display: flex;
   align-items: center;
   justify-content: center;
-  gap: var(--s-2);
-  color: var(--ink-2);
-  text-decoration: none;
-  font-family: var(--font-sans);
-  font-size: 16px;
+  overflow: hidden;
+}
+
+.inv-species-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.inv-species-name {
+  font-family: var(--pf-heading);
   font-weight: 600;
-  line-height: 1.5;
-  transition: color 160ms var(--ease);
-}
-
-.inv-instagram-link:hover {
-  color: var(--marigold);
-}
-
-.inv-instagram-link:focus-visible {
-  outline: 2px solid var(--marigold);
-  outline-offset: 3px;
-  border-radius: 2px;
+  font-size: 18px;
+  color: var(--pf-accent);
+  text-align: center;
 }
 
 /* ── Responsive ── */
+@media (max-width: 900px) {
+  .inv-swatch-frame {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 768px) {
-  .inv-row {
-    grid-template-columns: 1fr;
+  .inv-intro,
+  .inv-sages,
+  .inv-colors,
+  .inv-customize,
+  .inv-reference {
+    padding: var(--s-7) var(--s-4);
   }
 
-  /* Reset order so portrait always comes first on mobile */
+  .inv-row {
+    grid-template-columns: 1fr;
+    gap: var(--s-4);
+  }
+
+  /* Photo always comes first on small screens */
   .inv-row[data-flip] .inv-portrait { order: unset; }
   .inv-row[data-flip] .inv-text     { order: unset; }
 
-  .inv-portrait {
-    --inv-portrait-img-max: 220px;
-    min-height: 250px;
-  }
-
   .inv-text {
-    padding: var(--s-5) var(--s-4);
-    gap: var(--s-2);
+    text-align: center;
+    align-items: center;
   }
-
-  .inv-swatch-frame {
-    grid-template-columns: repeat(5, 1fr);
-    padding: var(--s-3);
-  }
-
-  .inv-swatch-chip { max-height: 44px; }
-
-  .inv-species-grid { gap: var(--s-4); }
 
   .inv-form-grid {
     grid-template-columns: 1fr;
   }
-}
 
-@media (min-width: 900px) {
-  .inv-swatch-frame { grid-template-columns: repeat(7, 1fr); }
+  .inv-species-grid {
+    gap: var(--s-4);
+  }
 }
 
 @media (max-width: 480px) {
-  .inv-intro { padding: var(--s-6) var(--s-5) var(--s-6); }
-  .inv-sages { padding: 0 var(--s-5); }
-  .inv-header { padding: var(--s-6) var(--s-5) var(--s-5); }
-  .inv-portrait {
-    --inv-portrait-img-max: 175px;
-    min-height: 210px;
-  }
-  .inv-text { padding: var(--s-4) var(--s-3); }
-  .inv-colors,
-  .inv-customize,
-  .inv-reference,
-  .inv-footer { padding: var(--s-5) var(--s-4); }
-  .inv-sages { padding: var(--s-5) var(--s-4) var(--s-6); }
   .inv-swatch-frame {
-    grid-template-columns: repeat(4, 1fr);
-    padding: var(--s-2) var(--s-3);
-    gap: var(--s-2);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: var(--s-4) var(--s-3);
   }
 
-  .inv-swatch-chip { max-height: 40px; }
-  .inv-species-grid { gap: var(--s-3); }
-  .inv-species-name { font-size: 16px; }
-
-  .inv-form-instructions { font-size: 18px; }
-  .inv-form-instructions-lead { font-size: 20px; }
+  .inv-species-name {
+    font-size: 15px;
+  }
 }

@@ -14,7 +14,8 @@ const labelStyle = {
   textTransform: 'uppercase' as const,
   display: 'block',
   marginBottom: 6,
-  color: 'var(--ink-2)',
+  fontWeight: 600,
+  color: 'var(--pf-muted, var(--ink-2))',
 };
 
 export function SageCustomizeForm() {
@@ -53,7 +54,7 @@ export function SageCustomizeForm() {
     return (
       <div className="inv-form" role="status">
         <p className="inv-form-success">
-          Thanks — I&apos;ve got your notes! I&apos;ll get back to you within 24 hours with confirmation of your order.
+          Thanks — I&apos;ve got your notes! I&apos;ll get back to you soon.
         </p>
       </div>
     );
@@ -75,7 +76,7 @@ export function SageCustomizeForm() {
               and anything else that helps me picture your piece.
             </li>
             <li>
-              <strong>I&apos;ll get back to you within 24 hours with a mockup!</strong>
+              <strong>I&apos;ll get back to you shortly with a mockup.</strong>
             </li>
             <li>
               Prefer email? Reach me directly at{' '}

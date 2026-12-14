@@ -1,24 +1,60 @@
-import { AboutArtistContent } from '../../components/AboutArtistContent';
-import { SiteNav } from '../../components/SiteNav';
-import '../../App.css';
-import '../Home/HomePage.css';
+import { PortfolioLayout } from '../Portfolio/PortfolioLayout';
+import { MARKET_DISPLAY } from '../Portfolio/works';
 import './AboutPage.css';
 
 export default function AboutPage() {
   return (
-    <>
-      <SiteNav />
-      <main className="about-page" aria-label="About the artist">
-      <div className="about-page-bg">
-        <div className="hp-bg-fx hp-bg-fx--stars" />
-      </div>
+    <PortfolioLayout
+      title="About"
+    >
+      <section className="ab-layout" aria-label="About the artist">
+        <figure className="ab-photo">
+          <img
+            src="/assets/tulsi.jpg"
+            alt="Tulsi, a small tan dog, resting in a fluffy bed beside a tall ceramic salamander sage"
+          />
+          <figcaption className="ab-caption">Tulsi, with one of her protectors</figcaption>
+        </figure>
 
-      <div className="about-page-inner">
-        <div className="hp-about-layout about-page-layout">
-          <AboutArtistContent />
+        <div className="ab-text">
+
+          <p>
+            Tulsi and Friends began as a homage to my dog, Tulsi: a one-in-infinity creature who taught me
+            what it meant to feel true joy in every cell of my body.
+          </p>
+          <p>
+            When she became sick, I started making little protectors in the form of salamander sages.
+            They&apos;re inspired by the newts and lizards I used to search for in the woods where I grew
+            up. Looking under rocks and catching creatures in my pond was my safe place, so that&apos;s where I went for refuge.
+          </p>
+          <p>
+            I try to bring Tulsi&apos;s spirit into everything I make. Each of my creations is meant to extend the
+            sweetness of her soul and the protective love and presence that all creatures deserve. 
+          </p>
+
+          <dl className="pf-contact ab-contact">
+            <div>
+              <dt>Email</dt>
+              <dd>
+                <a href="mailto:anna@tulsiandfriends.com">anna@tulsiandfriends.com</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Instagram</dt>
+              <dd>
+                <a href="https://www.instagram.com/tulsi.and.friends" target="_blank" rel="noopener noreferrer">
+                  @tulsi.and.friends
+                </a>
+              </dd>
+            </div>
+          </dl>
         </div>
-      </div>
-      </main>
-    </>
+
+        <figure className="ab-market">
+          <img src={MARKET_DISPLAY.src} alt={MARKET_DISPLAY.alt} loading="lazy" />
+
+        </figure>
+      </section>
+    </PortfolioLayout>
   );
 }

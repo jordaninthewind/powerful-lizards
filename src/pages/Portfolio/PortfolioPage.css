@@ -1,0 +1,429 @@
+/* Portfolio pages — "Royal glimmer" palette: deep emerald text and headings,
+   burgundy links and buttons, gold accents, warm cream tints.
+   One handwritten typeface (Patrick Hand) for everything. */
+
+.pf-root {
+  /* Royal glimmer: #812B4A burgundy · #293C7C sapphire · #024944 emerald · #C7984F gold · #AD7C4B bronze */
+  --pf-burgundy: #812B4A;
+  --pf-burgundy-deep: #6A2340;
+  --pf-sapphire: #293C7C;
+  --pf-emerald: #024944;
+  --pf-gold: #C7984F;
+  --pf-bronze: #AD7C4B;              /* decorative only: too light for small text on white */
+
+  --pf-text: var(--pf-emerald);
+  --pf-muted: #3E6662;               /* lighter emerald, still ≥4.5:1 on white */
+  --pf-accent: var(--pf-burgundy);
+  --pf-blush: #F8F1E6;               /* gold tint */
+  --pf-rule: rgba(173, 124, 75, 0.35);
+  --pf-sans: "Patrick Hand", "Caveat", system-ui, sans-serif;
+  --pf-heading: var(--pf-sans);      /* headings share the body font */
+  --pf-display: var(--pf-sans);
+  /* Shared form controls and buttons read --font-sans, so point it at the same face */
+  --font-sans: var(--pf-sans);
+
+  min-height: 100vh;
+  /* One soft background runs behind header, content and footer alike */
+  background: linear-gradient(180deg, #F8F1E6 0%, #F4E4DA 55%, #F1DCD6 100%);
+  color: var(--pf-text);
+  font-family: var(--pf-sans);
+  /* Patrick Hand has a single weight: don't let the browser smear on a fake bold */
+  font-synthesis: none;
+  /* Patrick Hand runs small for its size; scale it so lowercase reads like the old sans */
+  font-size-adjust: 0.52;
+}
+
+/* Browsers reset font settings on form controls; let them follow the page */
+.pf-root button,
+.pf-root input,
+.pf-root select,
+.pf-root textarea {
+  font-size-adjust: inherit;
+}
+
+.pf-page {
+  margin: 0 auto;
+  padding: var(--s-7) clamp(var(--s-4), 3.5vw, var(--s-7)) var(--s-9);
+}
+
+/* Text sections sit in a narrow centered column; galleries run wide */
+.pf-section-head,
+.pf-notes,
+.pf-cta,
+.pf-contact,
+.pf-empty {
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+/* ── Shared pieces ── */
+.pf-heading {
+  margin: 0;
+  font-family: var(--pf-display);
+  font-weight: 800;
+  font-size: clamp(30px, 4.2vw, 48px);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--pf-emerald);
+  text-align: center;
+}
+
+.pf-subheading {
+  max-width: 56ch;
+  margin: var(--s-4) auto 0;
+  font-size: 20px;
+  line-height: 1.6;
+  color: var(--pf-text);
+  text-align: center;
+}
+
+.pf-subheading a {
+  color: var(--pf-burgundy);
+  font-weight: 700;
+}
+
+/* Home intro: one very large statement headline */
+.pf-section-head--statement {
+  padding: var(--s-7) 0 var(--s-5);
+}
+
+.pf-section-head--statement .pf-heading {
+  font-size: clamp(30px, 4.2vw, 52px);
+  line-height: 1.05;
+  text-transform: none;
+}
+
+.pf-button {
+  display: inline-block;
+  padding: 10px 22px;
+  border-radius: 3px;
+  background: var(--pf-burgundy);
+  color: #FFFFFF;
+  font-family: var(--pf-sans);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 160ms var(--ease);
+}
+
+.pf-button:hover {
+  background: var(--pf-burgundy-deep);
+}
+
+.pf-button:focus-visible,
+.pf-contact a:focus-visible {
+  outline: 2px solid var(--pf-sapphire);
+  outline-offset: 3px;
+}
+
+/* ── Shared form controls & legacy buttons, re-themed ── */
+.pf-root .btn {
+  border-radius: 3px;
+  box-shadow: none;
+  font-family: var(--pf-sans);
+}
+
+.pf-root .btn-primary {
+  background: var(--pf-burgundy);
+  color: #FFFFFF;
+}
+
+.pf-root .btn-primary:hover {
+  background: var(--pf-burgundy-deep);
+  box-shadow: none;
+  transform: none;
+}
+
+.pf-root .btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pf-root .btn-ghost {
+  border: 1px solid var(--pf-burgundy);
+  color: var(--pf-burgundy);
+}
+
+.pf-root .btn-ghost:hover {
+  background: var(--pf-burgundy);
+  color: #FFFFFF;
+}
+
+.pf-root .btn:focus-visible {
+  outline: 2px solid var(--pf-sapphire);
+  outline-offset: 3px;
+}
+
+.pf-root .input {
+  background: #FFFFFF;
+  border: 1px solid var(--pf-rule);
+  border-radius: 3px;
+  font-family: var(--pf-sans);
+  color: var(--pf-text);
+}
+
+.pf-root .input:focus {
+  border-color: var(--pf-sapphire);
+  box-shadow: 0 0 0 3px rgba(41, 60, 124, 0.15);
+}
+
+.pf-root .input::placeholder {
+  color: #7A8F8C;
+}
+
+/* ── Section head ── */
+.pf-section-head {
+  margin-bottom: var(--s-7);
+}
+
+/* ── Notes (e.g. the three kinds of sage) ── */
+.pf-notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-6);
+  max-width: 960px;
+  margin-bottom: var(--s-7);
+  text-align: center;
+}
+
+.pf-notes dt {
+  font-family: var(--pf-display);
+  font-weight: 800;
+  font-size: 19px;
+  text-transform: uppercase;
+  color: var(--pf-emerald);
+  margin-bottom: var(--s-2);
+}
+
+.pf-notes dd {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--pf-muted);
+}
+
+/* ── Grid: wide, two across, portrait tiles, no captions ── */
+.pf-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-4);
+}
+
+.pf-item {
+  margin: 0;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--pf-blush);
+}
+
+.pf-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* An odd last tile spans the full row as a landscape band instead of leaving a gap */
+.pf-item:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  aspect-ratio: 3 / 2;
+}
+
+/* ── Empty category ── */
+.pf-empty {
+  margin-block: 0;
+  padding: var(--s-8) 0;
+  text-align: center;
+  font-size: 18px;
+  color: var(--pf-muted);
+}
+
+/* ── Contact details ── */
+.pf-contact {
+  display: grid;
+  gap: var(--s-5);
+  margin-block: 0;
+  text-align: center;
+}
+
+.pf-contact dt {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pf-muted);
+  margin-bottom: var(--s-1);
+}
+
+.pf-contact dd {
+  margin: 0;
+  font-family: var(--pf-heading);
+  font-weight: 600;
+  font-size: clamp(18px, 2.2vw, 24px);
+}
+
+.pf-contact a {
+  color: var(--pf-burgundy);
+  text-decoration: none;
+}
+
+.pf-contact a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+/* ── Where to buy: stockist list ── */
+.pf-stores {
+  display: grid;
+  gap: var(--s-6);
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+
+.pf-store + .pf-store {
+  padding-top: var(--s-6);
+  border-top: 1px solid var(--pf-rule);
+}
+
+.pf-store-name {
+  margin: 0 0 var(--s-2);
+  font-family: var(--pf-display);
+  font-weight: 800;
+  font-size: clamp(24px, 2.8vw, 32px);
+  line-height: 1.1;
+}
+
+.pf-store-name a {
+  color: var(--pf-burgundy);
+  text-decoration: none;
+}
+
+.pf-store-name a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.pf-store-name a:focus-visible {
+  outline: 2px solid var(--pf-sapphire);
+  outline-offset: 3px;
+}
+
+.pf-store-kind,
+.pf-store-location {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+.pf-store-location {
+  color: var(--pf-muted);
+}
+
+/* ── CTA: left-aligned block in the narrow column, like a sign-up panel ── */
+.pf-cta {
+  margin-top: var(--s-9);
+  padding: 0 var(--s-2);
+  text-align: left;
+}
+
+.pf-cta-title {
+  margin: 0;
+  font-family: var(--pf-display);
+  font-weight: 800;
+  font-size: clamp(30px, 3.6vw, 40px);
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--pf-emerald);
+}
+
+.pf-cta-text {
+  max-width: 52ch;
+  margin: var(--s-3) 0 var(--s-5);
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+/* ── Footer: centered title, links spread across, rule, small legal line ── */
+.pf-footer {
+  color: var(--pf-text);
+}
+
+.pf-footer-inner {
+  padding: var(--s-7) clamp(var(--s-4), 3.5vw, var(--s-7)) var(--s-6);
+  text-align: center;
+}
+
+.pf-footer-links {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s-3) var(--s-6);
+  padding: 0 var(--s-6);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.pf-footer a {
+  color: var(--pf-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.pf-footer a:hover {
+  color: var(--pf-accent);
+}
+
+.pf-footer a:focus-visible {
+  outline: 2px solid var(--pf-sapphire);
+  outline-offset: 3px;
+}
+
+.pf-footer-rule {
+  margin: var(--s-5) 0;
+  border: 0;
+  border-top: 1px solid var(--pf-text);
+}
+
+.pf-footer-legal {
+  margin: 0;
+  font-size: 13px;
+  color: var(--pf-muted);
+}
+
+.pf-footer-legal a {
+  color: var(--pf-muted);
+}
+
+@media (max-width: 720px) {
+  .pf-page {
+    padding: var(--s-5) var(--s-4) var(--s-8);
+  }
+
+  .pf-notes {
+    grid-template-columns: 1fr;
+    gap: var(--s-5);
+  }
+
+  .pf-grid {
+    gap: var(--s-2);
+  }
+
+  .pf-footer-links {
+    justify-content: center;
+    padding: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .pf-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pf-item:last-child:nth-child(odd) {
+    aspect-ratio: 3 / 4;
+  }
+}

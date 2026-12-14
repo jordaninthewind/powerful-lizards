@@ -1,8 +1,10 @@
 import { GLAZE_COLORS, LIZARDS } from '../../data';
 import { LizardImage } from '../../components/LizardImage';
+import { SiteFooter } from '../../components/SiteFooter';
 import { SiteNav } from '../../components/SiteNav';
 import { SageCustomizeForm } from './components/SageCustomizeForm';
 import '../../App.css';
+import '../Portfolio/PortfolioPage.css';
 import './InventoryPage.css';
 
 const SPECIES = [
@@ -22,7 +24,7 @@ function downloadSpecies(name: string, imageSrc: string) {
 
 export default function InventoryPage() {
   return (
-    <>
+    <div className="pf-root">
       <SiteNav />
       <main className="inv-page">
         <section className="inv-intro" aria-labelledby="inv-intro-title">
@@ -32,7 +34,7 @@ export default function InventoryPage() {
             </h1>
             <p className="inv-intro-desc">
               Below you&apos;ll find options to
-              request your own special lizard protector. Each sage is $35, made to order, and available
+              request your own special lizard protector. Each sage is $44, made to order, and available
               for pickup or delivery in the Bay Area. Turn around time is generally 2 weeks.
               We&apos;re so glad you&apos;re here!
             </p>
@@ -47,24 +49,12 @@ export default function InventoryPage() {
             <div className="inv-list">
               {LIZARDS.map((lizard, i) => (
                 <div key={lizard.num} className="inv-row" data-flip={i % 2 === 1 ? '' : undefined}>
-                  <div
-                    className="inv-portrait"
-                    data-species={lizard.species}
-                    style={{
-                      background: `linear-gradient(180deg, ${lizard.swatch.bgTop} 0%, ${lizard.swatch.bgBottom} 100%)`,
-                    }}
-                  >
-                    <div
-                      className={`motif-${lizard.motif} inv-motif`}
-                      style={{ color: lizard.swatch.motif }}
+                  <div className="inv-portrait" data-species={lizard.species}>
+                    <LizardImage
+                      species={lizard.species}
+                      alt={`${lizard.name} ceramic lizard wizard`}
+                      style={{ objectFit: 'cover' }}
                     />
-                    <div className="inv-portrait-media">
-                      <LizardImage
-                        species={lizard.species}
-                        alt={`${lizard.name} ceramic lizard wizard`}
-                        style={{ height: 'auto', maxHeight: 'var(--inv-portrait-img-max)' }}
-                      />
-                    </div>
                   </div>
 
                   <div className="inv-text">
@@ -133,37 +123,8 @@ export default function InventoryPage() {
             </div>
           </div>
         </section>
-
-        <section className="inv-footer" aria-label="Instagram">
-          <div className="inv-footer-inner">
-            <p className="inv-instagram">
-              <a
-                href="https://www.instagram.com/tulsi.and.friends/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inv-instagram-link"
-              >
-                <svg
-                  width="30"
-                  height="30"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.75"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                  <circle cx="12" cy="12" r="4" />
-                  <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none" />
-                </svg>
-                Find us on Instagram at @tulsi.and.friends!
-              </a>
-            </p>
-          </div>
-        </section>
       </main>
-    </>
+      <SiteFooter />
+    </div>
   );
 }
