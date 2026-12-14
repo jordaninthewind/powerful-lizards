@@ -15,7 +15,6 @@ export default function CategoryPage() {
       lede={category.blurb}
       notes={category.notes}
       works={category.works}
-      customRequest={category.customRequest}
     />
   );
 }

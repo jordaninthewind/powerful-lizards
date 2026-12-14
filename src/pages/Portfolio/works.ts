@@ -12,8 +12,6 @@ export interface Category {
   works: Work[];
   /** Short labelled notes shown under the blurb */
   notes?: { term: string; text: string }[];
-  /** Show the "Request a custom lizard" link under this gallery */
-  customRequest?: boolean;
 }
 
 const SAGE_GATHERING: Work = {
@@ -113,7 +111,6 @@ export const CATEGORIES: Category[] = [
       TALL_STAR_SAGE,
       SAGE_TRIO,
     ],
-    customRequest: true,
   },
   {
     slug: 'birds',
