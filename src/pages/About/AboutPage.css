@@ -47,11 +47,10 @@
 .ab-name {
   margin: 0 0 var(--s-4);
   font-family: var(--pf-display);
-  font-weight: 800;
+  font-weight: 600;
   font-size: clamp(24px, 2.6vw, 30px);
   line-height: 1.1;
-  text-transform: uppercase;
-  color: var(--pf-emerald);
+  color: var(--pf-aubergine);
 }
 
 .ab-contact {

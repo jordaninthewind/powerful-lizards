@@ -3,17 +3,18 @@
 }
 
 /* Centered masthead (not sticky): social icon pinned left, large title centered,
-   nav links in a centered row underneath. Sits on the page's own background. */
+   nav links in a centered row underneath, on an aubergine band. */
 .site-nav {
   position: relative;
   z-index: 10;
   width: 100%;
-  /* Royal glimmer palette (see PortfolioPage.css) */
-  --nav-accent: #812B4A;
-  --nav-text: #024944;
-  --nav-pop: #C7984F;
-  --nav-bg: #F8F1E6;
-  background: transparent;
+  /* Aubergine palette (see PortfolioPage.css) */
+  --nav-bg: #380B4E;
+  --nav-text: #FED9FF;
+  --nav-accent: #ADF5BD;             /* parsley: brand name and hover */
+  --nav-pop: #F65800;                /* carrot: active underline and bottom stripe */
+  border-bottom: 8px solid var(--nav-pop);
+  background: var(--nav-bg);
 }
 
 .site-nav__inner {
@@ -71,11 +72,15 @@
 
 .site-nav__title {
   display: block;
-  /* Handwritten brand name, to match the hand-drawn logo and stand apart from page headings */
+  /* Handwritten brand name in small spaced capitals, like a maker's stamp under the portrait */
   font-family: "Patrick Hand", var(--font-hand);
   font-weight: 400;
-  font-size: clamp(30px, 3.8vw, 46px);
+  font-size: clamp(18px, 2.1vw, 26px);
   line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  /* Patrick Hand has no bold, so an outline in the text color thickens it */
+  -webkit-text-stroke: 0.035em currentColor;
   color: var(--nav-accent);
 }
 
@@ -105,9 +110,10 @@
   background: none;
   color: var(--nav-text);
   text-decoration: none;
-  font-family: "Patrick Hand", var(--font-sans);
-  font-weight: 600;
+  font-family: var(--font-sans);
+  font-weight: 500;
   font-size: 17px;
+  line-height: 1.5;                  /* the dropdown toggle is a button, which would not inherit this */
   white-space: nowrap;
   cursor: pointer;
   transition: color 160ms var(--ease);
@@ -167,17 +173,14 @@
 }
 
 .site-nav__sub li {
-  background: #FFFFFF;
-  border-inline: 1px solid var(--border);
+  background: var(--nav-bg);
 }
 
 .site-nav__sub li:first-child {
-  border-top: 1px solid var(--border);
   padding-top: var(--s-2);
 }
 
 .site-nav__sub li:last-child {
-  border-bottom: 1px solid var(--border);
   padding-bottom: var(--s-2);
 }
 
@@ -196,8 +199,8 @@
   border: 0;
   background: none;
   color: var(--nav-text);
-  font-family: "Patrick Hand", var(--font-sans);
-  font-weight: 600;
+  font-family: var(--font-sans);
+  font-weight: 500;
   font-size: 15px;
   cursor: pointer;
 }
@@ -213,10 +216,6 @@
     margin-bottom: var(--s-2);
   }
 
-  .site-nav__title {
-    font-size: clamp(24px, 6vw, 28px);
-  }
-
   .site-nav__menu-toggle {
     display: block;
   }
@@ -224,7 +223,7 @@
   .site-nav__links {
     display: none;
     position: absolute;
-    top: 100%;
+    top: calc(100% + 8px);           /* clear the header's bottom stripe */
     left: var(--s-3);
     right: var(--s-3);
     flex-direction: column;

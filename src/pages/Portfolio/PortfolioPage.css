@@ -1,35 +1,34 @@
-/* Portfolio pages — "Royal glimmer" palette: deep emerald text and headings,
-   burgundy links and buttons, gold accents, warm cream tints.
-   One handwritten typeface (Patrick Hand) for everything. */
+/* Portfolio pages — deep aubergine headings and header, parsley (mint) brand
+   name, carrot buttons and trim, violet links, lilac tints.
+   Young Serif headings over Figtree text; only the brand name is handwritten (see SiteNav.css). */
 
 .pf-root {
-  /* Royal glimmer: #812B4A burgundy · #293C7C sapphire · #024944 emerald · #C7984F gold · #AD7C4B bronze */
-  --pf-burgundy: #812B4A;
-  --pf-burgundy-deep: #6A2340;
-  --pf-sapphire: #293C7C;
-  --pf-emerald: #024944;
-  --pf-gold: #C7984F;
-  --pf-bronze: #AD7C4B;              /* decorative only: too light for small text on white */
+  --pf-aubergine: #380B4E;
+  --pf-violet: #7A2496;
+  --pf-violet-deep: #5C1873;
+  --pf-parsley: #ADF5BD;
+  --pf-carrot: #F65800;              /* fills and trim only: too light for small text on the page background */
+  --pf-blueberry: #165164;           /* focus rings */
 
-  --pf-text: var(--pf-emerald);
-  --pf-muted: #3E6662;               /* lighter emerald, still ≥4.5:1 on white */
-  --pf-accent: var(--pf-burgundy);
-  --pf-blush: #F8F1E6;               /* gold tint */
-  --pf-rule: rgba(173, 124, 75, 0.35);
-  --pf-sans: "Patrick Hand", "Caveat", system-ui, sans-serif;
-  --pf-heading: var(--pf-sans);      /* headings share the body font */
-  --pf-display: var(--pf-sans);
+  --pf-text: #2F1A3D;
+  --pf-muted: #62506F;               /* still ≥4.5:1 on the darkest part of the background */
+  --pf-accent: var(--pf-violet);
+  --pf-blush: #FBF8FF;               /* lilac tint */
+  --pf-rule: rgba(56, 11, 78, 0.28);
+  --pf-heading: "Young Serif", Georgia, serif;
+  --pf-sans: "Figtree", system-ui, sans-serif;
+  --pf-display: var(--pf-heading);
   /* Shared form controls and buttons read --font-sans, so point it at the same face */
   --font-sans: var(--pf-sans);
 
   min-height: 100vh;
   /* One soft background runs behind header, content and footer alike */
-  background: linear-gradient(180deg, #F8F1E6 0%, #F4E4DA 55%, #F1DCD6 100%);
+  background: linear-gradient(180deg, #FBF8FF 0%, #F0E8FF 55%, #E2D4FF 100%);
   color: var(--pf-text);
   font-family: var(--pf-sans);
-  /* Patrick Hand has a single weight: don't let the browser smear on a fake bold */
+  /* Young Serif and Patrick Hand have a single weight: don't let the browser smear on a fake bold */
   font-synthesis: none;
-  /* Patrick Hand runs small for its size; scale it so lowercase reads like the old sans */
+  /* Scale every face to the same lowercase height, so sizes stay consistent across fonts */
   font-size-adjust: 0.52;
 }
 
@@ -60,12 +59,11 @@
 .pf-heading {
   margin: 0;
   font-family: var(--pf-display);
-  font-weight: 800;
+  font-weight: 600;
   font-size: clamp(30px, 4.2vw, 48px);
   line-height: 1.05;
   letter-spacing: -0.01em;
-  text-transform: uppercase;
-  color: var(--pf-emerald);
+  color: var(--pf-aubergine);
   text-align: center;
 }
 
@@ -79,7 +77,7 @@
 }
 
 .pf-subheading a {
-  color: var(--pf-burgundy);
+  color: var(--pf-violet);
   font-weight: 700;
 }
 
@@ -98,8 +96,8 @@
   display: inline-block;
   padding: 10px 22px;
   border-radius: 3px;
-  background: var(--pf-burgundy);
-  color: #FFFFFF;
+  background: var(--pf-carrot);
+  color: var(--pf-aubergine);
   font-family: var(--pf-sans);
   font-size: 14px;
   font-weight: 700;
@@ -108,12 +106,12 @@
 }
 
 .pf-button:hover {
-  background: var(--pf-burgundy-deep);
+  background: var(--pf-parsley);
 }
 
 .pf-button:focus-visible,
 .pf-contact a:focus-visible {
-  outline: 2px solid var(--pf-sapphire);
+  outline: 2px solid var(--pf-blueberry);
   outline-offset: 3px;
 }
 
@@ -125,12 +123,12 @@
 }
 
 .pf-root .btn-primary {
-  background: var(--pf-burgundy);
-  color: #FFFFFF;
+  background: var(--pf-carrot);
+  color: var(--pf-aubergine);
 }
 
 .pf-root .btn-primary:hover {
-  background: var(--pf-burgundy-deep);
+  background: var(--pf-parsley);
   box-shadow: none;
   transform: none;
 }
@@ -141,17 +139,17 @@
 }
 
 .pf-root .btn-ghost {
-  border: 1px solid var(--pf-burgundy);
-  color: var(--pf-burgundy);
+  border: 1px solid var(--pf-violet);
+  color: var(--pf-violet);
 }
 
 .pf-root .btn-ghost:hover {
-  background: var(--pf-burgundy);
+  background: var(--pf-violet);
   color: #FFFFFF;
 }
 
 .pf-root .btn:focus-visible {
-  outline: 2px solid var(--pf-sapphire);
+  outline: 2px solid var(--pf-blueberry);
   outline-offset: 3px;
 }
 
@@ -164,12 +162,12 @@
 }
 
 .pf-root .input:focus {
-  border-color: var(--pf-sapphire);
-  box-shadow: 0 0 0 3px rgba(41, 60, 124, 0.15);
+  border-color: var(--pf-blueberry);
+  box-shadow: 0 0 0 3px rgba(22, 81, 100, 0.15);
 }
 
 .pf-root .input::placeholder {
-  color: #7A8F8C;
+  color: #857691;
 }
 
 /* ── Section head ── */
@@ -189,10 +187,9 @@
 
 .pf-notes dt {
   font-family: var(--pf-display);
-  font-weight: 800;
+  font-weight: 600;
   font-size: 19px;
-  text-transform: uppercase;
-  color: var(--pf-emerald);
+  color: var(--pf-aubergine);
   margin-bottom: var(--s-2);
 }
 
@@ -203,14 +200,20 @@
   color: var(--pf-muted);
 }
 
-/* ── Grid: wide, two across, portrait tiles, no captions ── */
+/* ── Gallery: three across (two on small screens), portrait tiles, no captions.
+   Flex rather than grid so a short last row sits centered. ── */
 .pf-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--s-4);
+  --cols: 3;
+  --gap: var(--s-4);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
 }
 
 .pf-item {
+  /* the 0.1px guards against rounding pushing the last tile onto a new row */
+  width: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols) - 0.1px);
   margin: 0;
   aspect-ratio: 3 / 4;
   overflow: hidden;
@@ -222,12 +225,6 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-/* An odd last tile spans the full row as a landscape band instead of leaving a gap */
-.pf-item:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
-  aspect-ratio: 3 / 2;
 }
 
 /* ── Empty category ── */
@@ -264,7 +261,7 @@
 }
 
 .pf-contact a {
-  color: var(--pf-burgundy);
+  color: var(--pf-violet);
   text-decoration: none;
 }
 
@@ -292,13 +289,13 @@
 .pf-store-name {
   margin: 0 0 var(--s-2);
   font-family: var(--pf-display);
-  font-weight: 800;
+  font-weight: 600;
   font-size: clamp(24px, 2.8vw, 32px);
   line-height: 1.1;
 }
 
 .pf-store-name a {
-  color: var(--pf-burgundy);
+  color: var(--pf-violet);
   text-decoration: none;
 }
 
@@ -308,7 +305,7 @@
 }
 
 .pf-store-name a:focus-visible {
-  outline: 2px solid var(--pf-sapphire);
+  outline: 2px solid var(--pf-blueberry);
   outline-offset: 3px;
 }
 
@@ -333,11 +330,10 @@
 .pf-cta-title {
   margin: 0;
   font-family: var(--pf-display);
-  font-weight: 800;
+  font-weight: 600;
   font-size: clamp(30px, 3.6vw, 40px);
   line-height: 1.05;
-  text-transform: uppercase;
-  color: var(--pf-emerald);
+  color: var(--pf-aubergine);
 }
 
 .pf-cta-text {
@@ -386,7 +382,7 @@
 }
 
 .pf-footer a:focus-visible {
-  outline: 2px solid var(--pf-sapphire);
+  outline: 2px solid var(--pf-blueberry);
   outline-offset: 3px;
 }
 
@@ -417,21 +413,12 @@
   }
 
   .pf-grid {
-    gap: var(--s-2);
+    --cols: 2;
+    --gap: var(--s-2);
   }
 
   .pf-footer-links {
     justify-content: center;
     padding: 0;
-  }
-}
-
-@media (max-width: 480px) {
-  .pf-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .pf-item:last-child:nth-child(odd) {
-    aspect-ratio: 3 / 4;
   }
 }
