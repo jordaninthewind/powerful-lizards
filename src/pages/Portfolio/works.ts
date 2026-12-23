@@ -14,6 +14,8 @@ export interface Category {
   works: Work[];
   /** Short labelled notes shown under the blurb */
   notes?: { term: string; text: string }[];
+  /** Set to true to take the page and its menu link off the site without deleting it */
+  hidden?: boolean;
 }
 
 const SAGE_GATHERING: Work = {
@@ -92,7 +94,7 @@ export const FEATURED_WORKS: Work[] = [
   PANGOLIN_AND_NEWT,
 ];
 
-export const CATEGORIES: Category[] = [
+const ALL_CATEGORIES: Category[] = [
   {
     slug: 'salamander-sages',
     label: 'Salamander Sages',
@@ -145,8 +147,11 @@ export const CATEGORIES: Category[] = [
   {
     slug: 'ring-dishes',
     label: 'Ring Dishes',
+    hidden: true,
     works: [GOOSE_RING_DISH],
   },
 ];
+
+export const CATEGORIES = ALL_CATEGORIES.filter(category => !category.hidden);
 
 export const categoryPath = (slug: string) => `/work/${slug}`;
