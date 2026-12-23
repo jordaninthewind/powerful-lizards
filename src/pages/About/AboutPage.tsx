@@ -1,5 +1,4 @@
 import { PortfolioLayout } from '../Portfolio/PortfolioLayout';
-import { MARKET_DISPLAY } from '../Portfolio/works';
 import './AboutPage.css';
 
 export default function AboutPage() {
@@ -10,10 +9,11 @@ export default function AboutPage() {
       <section className="ab-layout" aria-label="About the artist">
         <figure className="ab-photo">
           <img
-            src="/assets/tulsi.jpg"
-            alt="Tulsi, a small tan dog, resting in a fluffy bed beside a tall ceramic salamander sage"
+            src="/assets/market-stall.jpg"
+            alt="Holding a red-robed ceramic sage beside the Tulsi and Friends market stall, its wooden shelves and moss filled with tiny sages and animals"
+            width={1600}
+            height={1449}
           />
-          <figcaption className="ab-caption">Tulsi, with one of her protectors</figcaption>
         </figure>
 
         <div className="ab-text">
@@ -23,7 +23,7 @@ export default function AboutPage() {
             what it meant to feel true joy in every cell of my body.
           </p>
           <p>
-            When she became sick, I started making little protectors in the form of salamander sages.
+            During a difficult time for us, I started making little protectors in the form of salamander sages.
             They&apos;re inspired by the newts and lizards I used to search for in the woods where I grew
             up. Looking under rocks and catching creatures in my pond was my safe place, so that&apos;s where I went for refuge.
           </p>
@@ -50,9 +50,13 @@ export default function AboutPage() {
           </dl>
         </div>
 
-        <figure className="ab-market">
-          <img src={MARKET_DISPLAY.src} alt={MARKET_DISPLAY.alt} loading="lazy" />
-
+        <figure className="ab-photo ab-photo--tulsi">
+          <img
+            src="/assets/tulsi.jpg"
+            alt="Tulsi, a small tan dog, resting in a fluffy bed beside a tall ceramic salamander sage"
+            loading="lazy"
+          />
+          <figcaption className="ab-caption">Tulsi, with one of her protectors</figcaption>
         </figure>
       </section>
     </PortfolioLayout>

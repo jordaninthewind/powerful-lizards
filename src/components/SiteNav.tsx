@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router';
 
 import { CATEGORIES, categoryPath } from '../pages/Portfolio/works';
 import { InstagramIcon } from './InstagramIcon';
+import { LogoBadge } from './LogoBadge';
 import './SiteNav.css';
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>
@@ -52,9 +53,8 @@ export function SiteNav() {
           <InstagramIcon />
         </a>
 
-        <Link to="/" className="site-nav__brand" onClick={closeAll}>
-          <img className="site-nav__logo" src="/assets/logo.png" alt="" width={320} height={320} />
-          <span className="site-nav__title">Tulsi and Friends</span>
+        <Link to="/" className="site-nav__brand" aria-label="Tulsi and Friends" onClick={closeAll}>
+          <LogoBadge />
         </Link>
 
         <button
@@ -71,6 +71,11 @@ export function SiteNav() {
           id="site-nav-links"
           className={`site-nav__links${menuOpen ? ' site-nav__links--open' : ''}`}
         >
+          <li>
+            <NavLink to="/" end className={linkClass} onClick={closeAll}>
+              Featured
+            </NavLink>
+          </li>
           <li>
             <NavLink to="/about" className={linkClass} onClick={closeAll}>
               About

@@ -8,6 +8,7 @@ export function SiteFooter() {
     <footer className="pf-footer">
       <div className="pf-footer-inner">
         <nav className="pf-footer-links" aria-label="Footer">
+          <Link to="/">Featured</Link>
           <Link to="/about">About</Link>
           <Link to={categoryPath('salamander-sages')}>Regal Creatures</Link>
           <Link to="/contact">Contact</Link>

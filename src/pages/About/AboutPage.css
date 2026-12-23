@@ -1,9 +1,11 @@
-/* About — photo beside the bio, market photo full width below (theme in PortfolioPage.css). */
+/* About — two photos stacked beside the bio; on small screens the bio sits between them
+   (theme in PortfolioPage.css). */
 
 .ab-layout {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: var(--s-8);
+  grid-template-rows: auto 1fr;
+  gap: var(--s-6) var(--s-8);
   align-items: start;
   max-width: 1080px;
   margin: 0 auto;
@@ -13,14 +15,14 @@
   margin: 0;
 }
 
-.ab-photo img,
-.ab-market img {
+.ab-photo img {
   display: block;
   width: 100%;
+  height: auto;
   object-fit: cover;
 }
 
-.ab-photo img {
+.ab-photo--tulsi img {
   aspect-ratio: 1206 / 1484;
 }
 
@@ -32,6 +34,10 @@
   text-align: center;
 }
 
+.ab-text {
+  grid-column: 2;
+  grid-row: 1 / -1;
+}
 
 .ab-text p {
   margin: 0 0 var(--s-4);
@@ -58,15 +64,16 @@
   margin-inline: 0;
 }
 
-.ab-market {
-  grid-column: 1 / -1;
-  margin: var(--s-4) 0 0;
-}
-
 @media (max-width: 800px) {
   .ab-layout {
     grid-template-columns: 1fr;
+    grid-template-rows: none;
     gap: var(--s-6);
+  }
+
+  .ab-text {
+    grid-column: auto;
+    grid-row: auto;
   }
 
   .ab-photo {

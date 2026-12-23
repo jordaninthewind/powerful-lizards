@@ -63,25 +63,24 @@
   border-radius: var(--r-sm);
 }
 
-.site-nav__logo {
+.site-nav__badge {
   display: block;
-  width: clamp(96px, 11vw, 150px);
+  width: clamp(170px, 17vw, 240px);
   height: auto;
-  margin: 0 auto var(--s-3);
+  margin: 0 auto;
 }
 
-.site-nav__title {
-  display: block;
-  /* Handwritten brand name in small spaced capitals, like a maker's stamp under the portrait */
+.site-nav__badge-text {
+  /* Handwritten brand name in spaced capitals, curved around the portrait like a maker's stamp.
+     Sizes are in the badge's own units, so the lettering scales with the portrait. */
   font-family: "Patrick Hand", var(--font-hand);
   font-weight: 400;
-  font-size: clamp(18px, 2.1vw, 26px);
-  line-height: 1;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 25px;
+  letter-spacing: 0.1em;
+  fill: var(--nav-accent);
   /* Patrick Hand has no bold, so an outline in the text color thickens it */
-  -webkit-text-stroke: 0.035em currentColor;
-  color: var(--nav-accent);
+  stroke: var(--nav-accent);
+  stroke-width: 0.035em;
 }
 
 .site-nav__links {
@@ -211,9 +210,8 @@
     padding: var(--s-5) var(--s-4);
   }
 
-  .site-nav__logo {
-    width: 64px;
-    margin-bottom: var(--s-2);
+  .site-nav__badge {
+    width: 156px;
   }
 
   .site-nav__menu-toggle {
