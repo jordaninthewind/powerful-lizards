@@ -227,6 +227,12 @@
   object-fit: cover;
 }
 
+/* Two columns wide; the row stretches it to match its neighbors' height */
+.pf-item--wide-always {
+  width: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols) * 2 + var(--gap) - 0.1px);
+  aspect-ratio: 8 / 5;
+}
+
 /* ── Empty category ── */
 .pf-empty {
   margin-block: 0;
@@ -415,6 +421,12 @@
   .pf-grid {
     --cols: 2;
     --gap: var(--s-2);
+  }
+
+  .pf-item--wide-always,
+  .pf-item--wide-small-screens {
+    width: 100%;
+    aspect-ratio: 4 / 3;
   }
 
   .pf-footer-links {

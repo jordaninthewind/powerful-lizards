@@ -45,7 +45,7 @@ export function PortfolioLayout({ title, lede, statement, notes, works, customRe
         {works && works.length > 0 && (
           <section className="pf-grid" aria-label={`${title} gallery`}>
             {works.map(work => (
-              <figure key={work.src} className="pf-item">
+              <figure key={work.src} className={`pf-item${work.wide ? ` pf-item--wide-${work.wide}` : ''}`}>
                 <img src={work.src} alt={work.alt} title={work.title} loading="lazy" />
               </figure>
             ))}

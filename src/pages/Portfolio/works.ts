@@ -3,6 +3,8 @@ export interface Work {
   alt: string;
   title: string;
   detail: string;
+  /** Landscape photos that need room: two columns everywhere, or only on small screens */
+  wide?: 'always' | 'small-screens';
 }
 
 export interface Category {
@@ -36,10 +38,16 @@ const SAGE_TRIO = work('sage-trio', 'Three Sages',
   'Three small salamander sages in blue, plum and pink robes standing on moss');
 const TALL_STAR_SAGE = work('tall-star-sage', 'Tall Star Sage',
   'A tall salamander sage in a lavender robe with gold stars, standing in a bed of tiny leaves');
-const PANGOLIN_AND_NEWT = work('pangolin-and-newt', 'Pangolin & Newt',
-  'A ceramic pangolin beside a tiny newt sage on a lichen-covered rock');
-const THREE_CATS = work('three-cats', 'Three Cats',
-  'Three ceramic cats, ginger, black and white, each wearing a collar with a red heart');
+const PANGOLIN_AND_NEWT: Work = {
+  ...work('pangolin-and-newt', 'Pangolin & Newt',
+    'A ceramic pangolin beside a tiny newt sage on a lichen-covered rock'),
+  wide: 'always',
+};
+const THREE_CATS: Work = {
+  ...work('three-cats', 'Three Cats',
+    'Three ceramic cats, ginger, black and white, each wearing a collar with a red heart'),
+  wide: 'small-screens',
+};
 const TABBY_CAT = work('tabby-cat', 'Tabby Cat',
   'A grey striped ceramic cat curled up, wearing a purple collar with a red heart');
 const RACCOON_SAGE = work('raccoon-sage', 'Raccoon Sage',
@@ -72,15 +80,15 @@ export const MARKET_DISPLAY = {
   alt: 'A market display of tiny ceramic sages and geese on moss, with a hand-painted Tulsi and Friends sign',
 };
 
-/** Home page grid: shown two across, so keep the count even */
+/** Home page grid. With the wide pangolin this fills 3 x 3 on desktop, and full rows of two on phones */
 export const FEATURED_WORKS: Work[] = [
   SAGE_FLOWER_MOSS,
   GOOSE_FAMILY,
   TOAD_WITH_BABIES,
   MOUSE_PAIR,
   TALL_STAR_SAGE,
-  THREE_CATS,
   RACCOON_SAGE,
+  THREE_CATS,
   PANGOLIN_AND_NEWT,
 ];
 
@@ -122,12 +130,12 @@ export const CATEGORIES: Category[] = [
     label: 'Mammals',
     works: [
       MOUSE_PAIR,
-      THREE_CATS,
       RACCOON_SAGE,
       TABBY_CAT,
       MOUSE_WITH_FLOWER,
       MOUSE_TRIO,
       MOUSE_ON_CHEESE,
+      THREE_CATS,
       PANGOLIN_AND_NEWT,
     ],
   },
