@@ -11,6 +11,11 @@ const STORES = [
     location: '663 Haight St, San Francisco, CA 94117',
     url: 'https://www.wavecollectivespace.com/',
   },
+  {
+    name: 'Disco Clayworks',
+    location: '351 9th St #100, San Francisco, CA 94103',
+    url: 'https://discoclayworks.com/',
+  },
 ];
 
 export default function WhereToBuyPage() {
