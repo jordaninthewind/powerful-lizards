@@ -1,6 +1,6 @@
 import { Analytics } from '@vercel/analytics/react';
 import { Suspense } from 'react';
-import { createBrowserRouter, Navigate, RouterProvider } from 'react-router';
+import { createBrowserRouter, Navigate, RouterProvider, useParams } from 'react-router';
 
 import AboutPage from './pages/About/AboutPage.tsx';
 import ContactPage from './pages/Contact/ContactPage.tsx';
@@ -8,16 +8,27 @@ import DesignSystem from './pages/DesignSystem/DesignSystem.tsx';
 import InventoryPage from './pages/Inventory/InventoryPage.tsx';
 import CategoryPage from './pages/Portfolio/CategoryPage.tsx';
 import PortfolioPage from './pages/Portfolio/PortfolioPage.tsx';
+import { categoryPath } from './pages/Portfolio/works.ts';
 import ProductPage from './pages/ProductPage.tsx';
 import WhereToBuyPage from './pages/WhereToBuy/WhereToBuyPage.tsx';
+
+const OldCategoryRedirect = () => {
+  const { slug = '' } = useParams();
+  return <Navigate to={categoryPath(slug)} replace />;
+};
 
 const router = createBrowserRouter([
   { path: '/', element: <PortfolioPage /> },
   { path: '/about', element: <AboutPage /> },
   { path: '/contact', element: <ContactPage /> },
   { path: '/where-to-buy', element: <WhereToBuyPage /> },
-  { path: '/regal-creatures', element: <Navigate to="/regal-creatures/salamander-sages" replace /> },
-  { path: '/regal-creatures/:slug', element: <CategoryPage /> },
+  { path: '/work', element: <Navigate to="/work/salamander-sages" replace /> },
+  { path: '/work/:slug', element: <CategoryPage /> },
+  // Old addresses, kept so shared links still work
+  { path: '/regal-creatures', element: <Navigate to="/work/regal-creatures" replace /> },
+  { path: '/regal-creatures/birds', element: <Navigate to="/work/regal-creatures" replace /> },
+  { path: '/regal-creatures/mammals', element: <Navigate to="/work/regal-creatures" replace /> },
+  { path: '/regal-creatures/:slug', element: <OldCategoryRedirect /> },
   { path: '/build-a-powerful-lizard', element: <InventoryPage /> },
   { path: '/inventory', element: <Navigate to="/build-a-powerful-lizard" replace /> },
   { path: '/design-system', element: <DesignSystem /> },

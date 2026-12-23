@@ -276,12 +276,26 @@
   text-underline-offset: 5px;
 }
 
-/* ── Where to buy: stockist list ── */
+/* ── Where to buy: photo beside the stockist list, stacked on small screens ── */
+.pf-stores-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-8);
+  align-items: center;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.pf-stores-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .pf-stores {
   display: grid;
   gap: var(--s-6);
-  max-width: 760px;
-  margin: 0 auto;
+  margin: 0;
   padding: 0;
   list-style: none;
   text-align: center;
@@ -421,6 +435,16 @@
   .pf-grid {
     --cols: 2;
     --gap: var(--s-2);
+  }
+
+  .pf-stores-layout {
+    grid-template-columns: 1fr;
+    gap: var(--s-6);
+  }
+
+  .pf-stores-photo {
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
   }
 
   .pf-item--wide-always,

@@ -14,18 +14,18 @@ const INSTAGRAM_URL = 'https://www.instagram.com/tulsi.and.friends';
 /** Centered masthead: social icon at the left, large title in the middle, links in a row below. */
 export function SiteNav() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [creaturesOpen, setCreaturesOpen] = useState(false);
+  const [workOpen, setWorkOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
   const { pathname } = useLocation();
-  const inCreatures = pathname.startsWith('/regal-creatures');
+  const inWork = pathname.startsWith('/work/');
 
   const closeAll = () => {
     setMenuOpen(false);
-    setCreaturesOpen(false);
+    setWorkOpen(false);
   };
 
   useEffect(() => {
-    if (!menuOpen && !creaturesOpen) return;
+    if (!menuOpen && !workOpen) return;
     const onPointerDown = (e: PointerEvent) => {
       if (!navRef.current?.contains(e.target as Node)) closeAll();
     };
@@ -38,7 +38,7 @@ export function SiteNav() {
       document.removeEventListener('pointerdown', onPointerDown);
       document.removeEventListener('keydown', onKeyDown);
     };
-  }, [menuOpen, creaturesOpen]);
+  }, [menuOpen, workOpen]);
 
   return (
     <header className="site-nav">
@@ -84,25 +84,25 @@ export function SiteNav() {
           <li
             className="site-nav__group"
             onMouseEnter={() => {
-              if (window.matchMedia('(hover: hover)').matches) setCreaturesOpen(true);
+              if (window.matchMedia('(hover: hover)').matches) setWorkOpen(true);
             }}
             onMouseLeave={() => {
-              if (window.matchMedia('(hover: hover)').matches) setCreaturesOpen(false);
+              if (window.matchMedia('(hover: hover)').matches) setWorkOpen(false);
             }}
           >
             <button
               type="button"
-              className={`site-nav__link site-nav__group-toggle${inCreatures ? ' site-nav__link--active' : ''}`}
-              aria-expanded={creaturesOpen}
-              aria-controls="site-nav-creatures"
-              onClick={() => setCreaturesOpen(open => !open)}
+              className={`site-nav__link site-nav__group-toggle${inWork ? ' site-nav__link--active' : ''}`}
+              aria-expanded={workOpen}
+              aria-controls="site-nav-work"
+              onClick={() => setWorkOpen(open => !open)}
             >
-              Regal Creatures
+              Work
               <span className="site-nav__chevron" aria-hidden="true" />
             </button>
             <ul
-              id="site-nav-creatures"
-              className={`site-nav__sub${creaturesOpen ? ' site-nav__sub--open' : ''}`}
+              id="site-nav-work"
+              className={`site-nav__sub${workOpen ? ' site-nav__sub--open' : ''}`}
             >
               {CATEGORIES.map(category => (
                 <li key={category.slug}>

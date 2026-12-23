@@ -121,22 +121,20 @@ export const CATEGORIES: Category[] = [
     ],
   },
   {
-    slug: 'birds',
-    label: 'Birds',
-    works: [GOOSE_FAMILY, DUCK_PAIR],
-  },
-  {
-    slug: 'mammals',
-    label: 'Mammals',
+    slug: 'regal-creatures',
+    label: 'Regal Creatures',
+    // Both wide photos sit mid-list so every row fills, at three across and at two
     works: [
+      GOOSE_FAMILY,
       MOUSE_PAIR,
       RACCOON_SAGE,
+      DUCK_PAIR,
+      { ...THREE_CATS, wide: 'always' },
+      PANGOLIN_AND_NEWT,
       TABBY_CAT,
       MOUSE_WITH_FLOWER,
       MOUSE_TRIO,
       MOUSE_ON_CHEESE,
-      THREE_CATS,
-      PANGOLIN_AND_NEWT,
     ],
   },
   {
@@ -151,4 +149,4 @@ export const CATEGORIES: Category[] = [
   },
 ];
 
-export const categoryPath = (slug: string) => `/regal-creatures/${slug}`;
+export const categoryPath = (slug: string) => `/work/${slug}`;

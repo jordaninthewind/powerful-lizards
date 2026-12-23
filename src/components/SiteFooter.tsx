@@ -10,7 +10,7 @@ export function SiteFooter() {
         <nav className="pf-footer-links" aria-label="Footer">
           <Link to="/">Featured</Link>
           <Link to="/about">About</Link>
-          <Link to={categoryPath('salamander-sages')}>Regal Creatures</Link>
+          <Link to={categoryPath('salamander-sages')}>Work</Link>
           <Link to="/contact">Contact</Link>
           <Link to="/build-a-powerful-lizard">Custom Lizards</Link>
           <Link to="/where-to-buy">Where to Buy</Link>

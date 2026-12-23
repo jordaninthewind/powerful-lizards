@@ -22,20 +22,28 @@ export default function WhereToBuyPage() {
   return (
     <PortfolioLayout
       title="Where to Buy"
-      lede="Find Tulsi & Friends creatures in person at these San Francisco shops."
     >
-      <ul className="pf-stores">
-        {STORES.map(store => (
-          <li key={store.name} className="pf-store">
-            <h2 className="pf-store-name">
-              <a href={store.url} target="_blank" rel="noopener noreferrer">
-                {store.name}
-              </a>
-            </h2>
-            <p className="pf-store-location">{store.location}</p>
-          </li>
-        ))}
-      </ul>
+      <div className="pf-stores-layout">
+        <img
+          className="pf-stores-photo"
+          src="/assets/trust-yourself.jpg"
+          alt="Tiny ceramic sages, two ducklings and a toad on moss around a hand-painted sign that says Trust Yourself"
+          width={1400}
+          height={1374}
+        />
+        <ul className="pf-stores">
+          {STORES.map(store => (
+            <li key={store.name} className="pf-store">
+              <h2 className="pf-store-name">
+                <a href={store.url} target="_blank" rel="noopener noreferrer">
+                  {store.name}
+                </a>
+              </h2>
+              <p className="pf-store-location">{store.location}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
     </PortfolioLayout>
   );
 }

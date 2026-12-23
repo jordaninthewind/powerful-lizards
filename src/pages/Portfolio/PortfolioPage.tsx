@@ -8,7 +8,7 @@ export default function PortfolioPage() {
       title="Ceramics by Anna Brown"
       lede={
         <>
-          SF based ceramicist inspired by her dog Tulsi and regal creatures, big and small
+          SF based ceramicist inspired by regal creatures, big and small
         </>
       }
       works={FEATURED_WORKS}
