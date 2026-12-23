@@ -34,8 +34,8 @@ export default function InventoryPage() {
             </h1>
             <p className="inv-intro-desc">
               Below you&apos;ll find options to
-              request your own special lizard protector. Each sage is $44, made to order, and available
-              for pickup or delivery in the Bay Area. Turn around time is generally 2 weeks.
+              request your own special lizard protector. Each sage is $48, made to order, and available
+              for pickup or delivery within San Francisco. Turn around time is 2-3 weeks.
               We&apos;re so glad you&apos;re here!
             </p>
           </div>

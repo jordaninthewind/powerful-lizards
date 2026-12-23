@@ -2,6 +2,7 @@ import { Analytics } from '@vercel/analytics/react';
 import { Suspense } from 'react';
 import { createBrowserRouter, Navigate, RouterProvider, useParams } from 'react-router';
 
+import { SHOW_CUSTOM_LIZARDS } from './features.ts';
 import AboutPage from './pages/About/AboutPage.tsx';
 import ContactPage from './pages/Contact/ContactPage.tsx';
 import DesignSystem from './pages/DesignSystem/DesignSystem.tsx';
@@ -29,7 +30,7 @@ const router = createBrowserRouter([
   { path: '/regal-creatures/birds', element: <Navigate to="/work/regal-creatures" replace /> },
   { path: '/regal-creatures/mammals', element: <Navigate to="/work/regal-creatures" replace /> },
   { path: '/regal-creatures/:slug', element: <OldCategoryRedirect /> },
-  { path: '/build-a-powerful-lizard', element: <InventoryPage /> },
+  { path: '/build-a-powerful-lizard', element: SHOW_CUSTOM_LIZARDS ? <InventoryPage /> : <Navigate to="/contact" replace /> },
   { path: '/inventory', element: <Navigate to="/build-a-powerful-lizard" replace /> },
   { path: '/design-system', element: <DesignSystem /> },
   { path: '/products/:productId', element: <ProductPage /> },

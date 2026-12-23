@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 
+import { SHOW_CUSTOM_LIZARDS } from '../features';
 import { categoryPath } from '../pages/Portfolio/works';
 
 /** Site-wide footer. Styles live in pages/Portfolio/PortfolioPage.css (.pf-footer). */
@@ -12,7 +13,7 @@ export function SiteFooter() {
           <Link to="/about">About</Link>
           <Link to={categoryPath('salamander-sages')}>Work</Link>
           <Link to="/contact">Contact</Link>
-          <Link to="/build-a-powerful-lizard">Custom Lizards</Link>
+          {SHOW_CUSTOM_LIZARDS && <Link to="/build-a-powerful-lizard">Custom Lizards</Link>}
           <Link to="/where-to-buy">Where to Buy</Link>
           <a href="https://www.instagram.com/tulsi.and.friends" target="_blank" rel="noopener noreferrer">
             Instagram

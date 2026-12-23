@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 
+import { SHOW_CUSTOM_LIZARDS } from '../features';
 import { CATEGORIES, categoryPath } from '../pages/Portfolio/works';
 import { InstagramIcon } from './InstagramIcon';
 import { LogoBadge } from './LogoBadge';
@@ -113,11 +114,13 @@ export function SiteNav() {
               ))}
             </ul>
           </li>
-          <li>
-            <NavLink to="/build-a-powerful-lizard" className={linkClass} onClick={closeAll}>
-              Custom Lizards
-            </NavLink>
-          </li>
+          {SHOW_CUSTOM_LIZARDS && (
+            <li>
+              <NavLink to="/build-a-powerful-lizard" className={linkClass} onClick={closeAll}>
+                Custom Lizards
+              </NavLink>
+            </li>
+          )}
           <li>
             <NavLink to="/where-to-buy" className={linkClass} onClick={closeAll}>
               Where to Buy

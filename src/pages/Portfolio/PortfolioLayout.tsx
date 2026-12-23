@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 
 import { SiteFooter } from '../../components/SiteFooter';
 import { SiteNav } from '../../components/SiteNav';
+import { SHOW_CUSTOM_LIZARDS } from '../../features';
 import type { Work } from './works';
 import '../../App.css';
 import './PortfolioPage.css';
@@ -58,7 +59,7 @@ export function PortfolioLayout({ title, lede, statement, notes, works, customRe
 
         {children}
 
-        {customRequest && (
+        {SHOW_CUSTOM_LIZARDS && customRequest && (
           <section className={`pf-cta${centerCustomRequest ? ' pf-cta--center' : ''}`} aria-labelledby="pf-cta-title">
             <h2 id="pf-cta-title" className="pf-cta-title">Custom Lizards</h2>
             <p className="pf-cta-text">
