@@ -152,6 +152,10 @@ const ALL_CATEGORIES: Category[] = [
   {
     slug: 'regal-creatures',
     label: 'Regal Creatures',
+    blurb:
+      'The sages wanted to open up the coven, so the regal creatures were born. Some wear regal collars, some ' +
+      'carry flowers, but all have a sweetness and an earnest aura, radiating their own special type of ' +
+      'protective presence.',
     // Both wide photos sit mid-list so every row fills, at three across and at two
     works: [
       GOOSE_FAMILY,
