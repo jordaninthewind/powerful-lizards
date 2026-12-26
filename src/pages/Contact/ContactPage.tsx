@@ -1,4 +1,3 @@
-import { ContactForm } from '../../components/ContactForm';
 import { PortfolioLayout } from '../Portfolio/PortfolioLayout';
 
 export default function ContactPage() {
@@ -16,25 +15,22 @@ export default function ContactPage() {
           width={1400}
           height={1866}
         />
-        <div className="pf-contact-details">
-          <dl className="pf-contact">
-            <div>
-              <dt>Email</dt>
-              <dd>
-                <a href="mailto:anna@tulsiandfriends.com">anna@tulsiandfriends.com</a>
-              </dd>
-            </div>
-            <div>
-              <dt>Instagram</dt>
-              <dd>
-                <a href="https://www.instagram.com/tulsi.and.friends" target="_blank" rel="noopener noreferrer">
-                  @tulsi.and.friends
-                </a>
-              </dd>
-            </div>
-          </dl>
-          <ContactForm />
-        </div>
+        <dl className="pf-contact">
+          <div>
+            <dt>Email</dt>
+            <dd>
+              <a href="mailto:anna@tulsiandfriends.com">anna@tulsiandfriends.com</a>
+            </dd>
+          </div>
+          <div>
+            <dt>Instagram</dt>
+            <dd>
+              <a href="https://www.instagram.com/tulsi.and.friends" target="_blank" rel="noopener noreferrer">
+                @tulsi.and.friends
+              </a>
+            </dd>
+          </div>
+        </dl>
       </div>
     </PortfolioLayout>
   );
