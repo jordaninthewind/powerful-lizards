@@ -50,6 +50,11 @@
   margin-bottom: var(--s-6);
 }
 
+.ab-text p a {
+  color: var(--pf-violet);
+  text-underline-offset: 4px;
+}
+
 .ab-name {
   margin: 0 0 var(--s-4);
   font-family: var(--pf-display);

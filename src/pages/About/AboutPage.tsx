@@ -1,3 +1,5 @@
+import { Link } from 'react-router';
+
 import { PortfolioLayout } from '../Portfolio/PortfolioLayout';
 import './AboutPage.css';
 
@@ -19,6 +21,10 @@ export default function AboutPage() {
         <div className="ab-text">
 
           <p>
+            I&apos;m Anna Brown, a ceramic artist in San Francisco. I make protectors: salamander sages in tall
+            hats, geese in sweaters, and toads carrying their babies on their backs.
+          </p>
+          <p>
             Tulsi and Friends began as a homage to my dog, Tulsi: a one-in-infinity creature who taught me
             what it meant to feel joy.
           </p>
@@ -29,7 +35,16 @@ export default function AboutPage() {
           </p>
           <p>
             I try to bring Tulsi&apos;s spirit into everything I make. Each of my creations is meant to extend the
-            sweetness of her soul and the protective love and presence that all creatures deserve. 
+            sweetness of her soul and the protective love and presence that all creatures deserve.
+          </p>
+          <p>
+            Every piece is built by hand in stoneware or porcelain, without a wheel or molds. I shape each one,
+            paint its robes, hearts and flowers, then glaze and fire it. No two come out alike. The smallest
+            stand just an inch tall, and the tallest reach two and a half feet.
+          </p>
+          <p>
+            I started working in clay in 2023, and I make everything in the Outer Richmond. You can find my
+            creatures at <Link to="/where-to-buy">Locali, Wave Collective and Disco Clayworks</Link> in San Francisco.
           </p>
 
           <dl className="pf-contact ab-contact">
