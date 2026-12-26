@@ -47,7 +47,6 @@
 
 /* Text sections sit in a narrow centered column; galleries run wide */
 .pf-section-head,
-.pf-notes,
 .pf-cta,
 .pf-contact,
 .pf-empty {
@@ -181,29 +180,95 @@
   margin-bottom: var(--s-7);
 }
 
-/* ── Notes (e.g. the three kinds of sage) ── */
-.pf-notes {
+/* ── Banner: three photos under the menu, heading over a fade on the center one.
+   The center photo comes first in the page, so it leads on small screens. ── */
+.pf-trio {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--s-6);
-  max-width: 960px;
-  margin-bottom: var(--s-7);
-  text-align: center;
+  gap: var(--s-4);
+  padding: var(--s-6) clamp(var(--s-4), 3.5vw, var(--s-7)) 0;
 }
 
-.pf-notes dt {
+.pf-trio > * {
+  grid-row: 1;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+}
+
+.pf-trio-side {
+  display: block;
+  object-fit: cover;
+}
+
+.pf-banner {
+  position: relative;
+  grid-column: 2;
+  overflow: hidden;
+}
+
+.pf-banner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pf-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(56, 11, 78, 0.88) 0%, rgba(56, 11, 78, 0) 50%);
+}
+
+.pf-banner-title {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  padding: var(--s-6) var(--s-4) 0;
+  color: #FFFFFF;
+  font-size: clamp(24px, 2.7vw, 48px);
+  text-shadow: 0 2px 14px rgba(56, 11, 78, 0.6);
+}
+
+/* ── Zig-zag (the three kinds of sage): photo and text swap sides each row ── */
+.pf-zigzag {
+  display: grid;
+  gap: var(--s-7);
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.pf-zigzag-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(var(--s-7), 9vw, 120px);
+  align-items: center;
+}
+
+.pf-zigzag-row img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.pf-zigzag-row:nth-child(even) img {
+  order: 1;
+}
+
+.pf-zigzag-title {
+  margin: 0 0 var(--s-3);
   font-family: var(--pf-display);
   font-weight: 600;
-  font-size: 19px;
+  font-size: clamp(26px, 3.2vw, 38px);
+  line-height: 1.1;
   color: var(--pf-aubergine);
-  margin-bottom: var(--s-2);
 }
 
-.pf-notes dd {
+.pf-zigzag-text {
   margin: 0;
-  font-size: 17px;
+  font-size: 19px;
   line-height: 1.65;
-  color: var(--pf-muted);
 }
 
 /* ── Gallery: three across (two on small screens), portrait tiles, no captions.
@@ -429,13 +494,36 @@
 }
 
 @media (max-width: 720px) {
+  .pf-trio {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-2);
+    padding: var(--s-4) var(--s-4) 0;
+  }
+
+  .pf-trio > * {
+    grid-row: auto;
+  }
+
+  .pf-banner {
+    grid-column: 1 / -1;
+  }
+
+  .pf-banner-title {
+    font-size: 30px;
+  }
+
   .pf-page {
     padding: var(--s-5) var(--s-4) var(--s-8);
   }
 
-  .pf-notes {
+  .pf-zigzag-row {
     grid-template-columns: 1fr;
     gap: var(--s-5);
+    text-align: center;
+  }
+
+  .pf-zigzag-row:nth-child(even) img {
+    order: 0;
   }
 
   .pf-grid {

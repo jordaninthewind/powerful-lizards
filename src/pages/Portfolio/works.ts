@@ -5,25 +5,37 @@ export interface Work {
   detail: string;
   /** Landscape photos that need room: two columns everywhere, or only on small screens */
   wide?: 'always' | 'small-screens';
+  /** Which part to keep when the tile crops the photo (CSS object-position); centered by default */
+  focus?: string;
+}
+
+/** Three photos under the menu, with the page's main heading over the center one */
+export interface Banner {
+  src: string;
+  alt: string;
+  title: string;
+  sides: [Work, Work];
+}
+
+/** One row of the zig-zag: photo on one side, text on the other */
+export interface Kind {
+  term: string;
+  text: string;
+  src: string;
+  alt: string;
 }
 
 export interface Category {
   slug: string;
   label: string;
   blurb?: string;
-  works: Work[];
-  /** Short labelled notes shown under the blurb */
-  notes?: { term: string; text: string }[];
+  banner?: Banner;
+  works?: Work[];
+  /** Zig-zag of photos and text shown under the blurb */
+  kinds?: Kind[];
   /** Set to true to take the page and its menu link off the site without deleting it */
   hidden?: boolean;
 }
-
-const SAGE_GATHERING: Work = {
-  src: '/assets/portfolio/sage-gathering.jpg',
-  alt: 'A crowd of glazed ceramic salamander sages in tall hats and painted robes',
-  title: 'The Gathering',
-  detail: 'Glazed stoneware',
-};
 
 const g = (file: string) => `/assets/portfolio/gallery/${file}.jpg`;
 
@@ -36,6 +48,8 @@ const work = (file: string, title: string, alt: string, detail = 'Glazed stonewa
 
 const SAGE_FLOWER_MOSS = work('sage-flower-moss', 'Sage with Flower',
   'A red-faced salamander sage in a polka-dot robe and swirled hat, holding a flower on a mossy stump');
+const RED_SAGE_CONGREGATION = work('red-sage-congregation', 'Red Sage and Friends',
+  'A tall green-faced sage in a red robe with diamonds, surrounded by nine tiny sages on a leafy bank');
 const SAGE_TRIO = work('sage-trio', 'Three Sages',
   'Three small salamander sages in blue, plum and pink robes standing on moss');
 const TALL_STAR_SAGE = work('tall-star-sage', 'Tall Star Sage',
@@ -70,27 +84,39 @@ const GOOSE_RING_DISH = work('goose-ring-dish', 'Goose Ring Dish',
   'A scalloped green ring dish with a little goose in the middle and rings resting on it');
 const TOAD_WITH_BABIES = work('toad-with-babies', 'Toad with Babies',
   'A cream ceramic toad with a heap of tiny colorful babies piled on its back');
-const BLUE_TOAD_PLAQUE = work('blue-toad-plaque', 'Blue Toad',
-  'A flat cream toad with a mass of tiny blue babies covering its back');
+const SPECKLED_TOAD_PLAQUE = work('speckled-toad-plaque', 'Speckled Toad',
+  'A flat cream toad speckled with blue and orange, its back covered in a mass of tiny cream babies');
 const GREEN_TOAD_PLAQUE = work('green-toad-plaque', 'Green Toad',
   'A flat green toad with a mass of tiny pink babies covering its back');
 const BLUE_TOAD_SIDE = work('blue-toad-side', 'Blue Toad, Side View',
   'Side view of the cream toad with its back of tiny blue babies');
 
-export const MARKET_DISPLAY = {
-  src: g('market-display'),
-  alt: 'A market display of tiny ceramic sages and geese on moss, with a hand-painted Tulsi and Friends sign',
+const MARKET_DISPLAY: Work = {
+  ...work('market-display', 'Market Display',
+    'A market display of tiny ceramic sages and geese on moss, with a hand-painted Tulsi and Friends sign'),
+  // Only 1066px wide: keep it to a single tile so it stays sharp
+  focus: 'left',
 };
 
-/** Home page grid. With the wide pangolin this fills 3 x 3 on desktop, and full rows of two on phones */
+const SAGES_BANNER: Banner = {
+  src: '/assets/portfolio/sage-gathering.jpg',
+  alt: 'A crowd of glazed ceramic salamander sages in tall hats and painted robes',
+  title: 'Meet the Salamander Sages',
+  sides: [RED_SAGE_CONGREGATION, SAGE_TRIO],
+};
+
+/** Home page grid. With the wide pangolin this fills 3 x 4 on desktop, and full rows of two on phones */
 export const FEATURED_WORKS: Work[] = [
+  MARKET_DISPLAY,
   SAGE_FLOWER_MOSS,
   GOOSE_FAMILY,
   TOAD_WITH_BABIES,
   MOUSE_PAIR,
   TALL_STAR_SAGE,
   RACCOON_SAGE,
-  THREE_CATS,
+  { ...THREE_CATS, wide: undefined },
+  SAGE_TRIO,
+  DUCK_PAIR,
   PANGOLIN_AND_NEWT,
 ];
 
@@ -98,28 +124,29 @@ const ALL_CATEGORIES: Category[] = [
   {
     slug: 'salamander-sages',
     label: 'Salamander Sages',
+    banner: SAGES_BANNER,
     blurb:
       'Small wizard protectors in tall hats and hand-painted robes, each inspired by a real creature. ' +
       'They come in three kinds, and they look best together.',
-    notes: [
+    kinds: [
       {
         term: 'Lizard',
+        src: '/assets/portfolio/kind-lizard.jpg',
+        alt: 'A small green lizard sage in a striped hat and pink robe, tail curled round, standing on moss',
         text: 'Inspired by the anole, a nimble dancer of leaps, balances and head-bobs, springing between leaves and twigs.',
       },
       {
         term: 'Newt',
+        src: '/assets/portfolio/kind-newt.jpg',
+        alt: 'A small red newt sage in a pale hat and blue-spotted robe, tail curled round, among tiny leaves',
         text: 'Inspired by the Eastern newt, born in the water, emerging onto land, and finally returning home to the water.',
       },
       {
         term: 'Bearded Dragon',
+        src: '/assets/portfolio/kind-bearded-dragon.jpg',
+        alt: 'Two bearded dragon sages, one in a green starry robe and a smaller one in pink with blue hearts, on a mossy log',
         text: 'Inspired by the bearded dragon, an affable creature known for its beautiful beard and sweet disposition.',
       },
-    ],
-    works: [
-      SAGE_GATHERING,
-      SAGE_FLOWER_MOSS,
-      TALL_STAR_SAGE,
-      SAGE_TRIO,
     ],
   },
   {
@@ -142,7 +169,7 @@ const ALL_CATEGORIES: Category[] = [
   {
     slug: 'toads',
     label: 'Surinam Toads',
-    works: [TOAD_WITH_BABIES, BLUE_TOAD_PLAQUE, GREEN_TOAD_PLAQUE, BLUE_TOAD_SIDE],
+    works: [GREEN_TOAD_PLAQUE, TOAD_WITH_BABIES, SPECKLED_TOAD_PLAQUE, BLUE_TOAD_SIDE],
   },
   {
     slug: 'ring-dishes',

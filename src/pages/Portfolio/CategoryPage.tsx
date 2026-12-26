@@ -13,7 +13,8 @@ export default function CategoryPage() {
     <PortfolioLayout
       title={category.label}
       lede={category.blurb}
-      notes={category.notes}
+      banner={category.banner}
+      kinds={category.kinds}
       works={category.works}
     />
   );
