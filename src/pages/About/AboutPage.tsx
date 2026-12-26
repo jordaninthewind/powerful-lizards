@@ -21,8 +21,7 @@ export default function AboutPage() {
         <div className="ab-text">
 
           <p>
-            I&apos;m Anna Brown, a ceramic artist in San Francisco. I make protectors: salamander sages in tall
-            hats, geese in sweaters, and toads carrying their babies on their backs.
+            I&apos;m Anna Brown, and I make ceramic creatures in the Outer Richmond in San Francisco.
           </p>
           <p>
             Tulsi and Friends began as a homage to my dog, Tulsi: a one-in-infinity creature who taught me
@@ -38,13 +37,15 @@ export default function AboutPage() {
             sweetness of her soul and the protective love and presence that all creatures deserve.
           </p>
           <p>
-            Every piece is built by hand in stoneware or porcelain, without a wheel or molds. I shape each one,
-            paint its robes, hearts and flowers, then glaze and fire it. No two come out alike. The smallest
-            stand just an inch tall, and the tallest reach two and a half feet.
+            I make each one by hand, with no wheel and no molds, shaping the cape, the head, and the hat. I then
+            use underglaze to paint them, fire them, and then glaze them. Every head and arm is made by hand, even
+            on the Surinam toads. Many think this is tedious, but it&apos;s soothing, and helps me put strong
+            emotions in a place that creates something beautiful.
           </p>
           <p>
-            I started working in clay in 2023, and I make everything in the Outer Richmond. You can find my
-            creatures at <Link to="/where-to-buy">Locali, Wave Collective and Disco Clayworks</Link> in San Francisco.
+            I started in 2023 and work in stoneware and porcelain. The smallest creatures are an
+            inch tall, and the tallest is two and a half feet. You can find them
+            at <Link to="/where-to-buy">Locali, Wave Collective and Disco Clayworks</Link>.
           </p>
 
           <dl className="pf-contact ab-contact">
