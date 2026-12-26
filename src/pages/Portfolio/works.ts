@@ -169,6 +169,11 @@ const ALL_CATEGORIES: Category[] = [
   {
     slug: 'toads',
     label: 'Surinam Toads',
+    blurb:
+      'I find the Surinam toad an incredible creation of nature, even if it might be hard to look at. ' +
+      "It's amazing to me how the mother carries up to a hundred babies on her back. Sculpting one feels like " +
+      'making the ultimate monument to motherhood. Shaping these little heads and arms over and over again is ' +
+      'soothing, and there is a beautiful result at the end.',
     works: [GREEN_TOAD_PLAQUE, TOAD_WITH_BABIES, SPECKLED_TOAD_PLAQUE, BLUE_TOAD_SIDE],
   },
   {
