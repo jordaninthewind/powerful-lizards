@@ -1,7 +1,6 @@
 import { useState } from 'react';
 
 import { Button } from '../../../components/Button';
-import { supabase } from '../../../supabase/supabase';
 
 type Species = typeof SPECIES_OPTIONS[number];
 
@@ -29,6 +28,9 @@ export function SageCustomizeForm() {
 
   const handleSubmit = async (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
+
+    // Loaded on demand so a missing Supabase config can't take down the whole site
+    const { supabase } = await import('../../../supabase/supabase');
 
     let referenceUrl: string | null = null;
 

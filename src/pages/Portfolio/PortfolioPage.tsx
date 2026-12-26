@@ -8,7 +8,7 @@ export default function PortfolioPage() {
       title="Ceramics by Anna Brown"
       lede={
         <>
-          SF based ceramicist inspired by regal creatures, big and small
+          Handbuilt regal protectors made with love in San Francisco. We're so glad you're here!
         </>
       }
       works={FEATURED_WORKS}

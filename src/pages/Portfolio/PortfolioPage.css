@@ -82,8 +82,14 @@
 }
 
 /* Home intro: one very large statement headline */
-.pf-section-head--statement {
+.pf-section-head.pf-section-head--statement {
+  max-width: none;
   padding: var(--s-7) 0 var(--s-5);
+}
+
+/* Let the intro run on one line wherever the screen has room */
+.pf-section-head--statement .pf-subheading {
+  max-width: none;
 }
 
 .pf-section-head--statement .pf-heading {
@@ -276,7 +282,17 @@
   text-underline-offset: 5px;
 }
 
-/* ── Where to buy: photo beside the stockist list, stacked on small screens ── */
+/* Email and Instagram above the message form */
+.pf-contact-details {
+  display: grid;
+  gap: var(--s-7);
+}
+
+.pf-contact-details .pf-contact {
+  width: 100%;
+}
+
+/* ── Where to buy and Contact: photo beside the details, stacked on small screens ── */
 .pf-stores-layout {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -445,6 +461,11 @@
   .pf-stores-photo {
     aspect-ratio: 5 / 4;
     object-fit: cover;
+  }
+
+  /* The sage stands near the top of the photo: keep it in the crop */
+  .pf-contact-photo {
+    object-position: 50% 10%;
   }
 
   .pf-item--wide-always,

@@ -20,7 +20,7 @@ export default function AboutPage() {
 
           <p>
             Tulsi and Friends began as a homage to my dog, Tulsi: a one-in-infinity creature who taught me
-            what it meant to feel true joy in every cell of my body.
+            what it meant to feel joy.
           </p>
           <p>
             During a difficult time for us, I started making little protectors in the form of salamander sages.

@@ -1,13 +1,12 @@
 import { useState } from 'react';
 import { Button } from './Button';
-import { supabase } from '../supabase/supabase';
 
 interface ContactFormProps {
   darkTheme?: boolean;
 }
 
 export function ContactForm({ darkTheme = false }: ContactFormProps) {
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle');
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -23,39 +22,40 @@ export function ContactForm({ darkTheme = false }: ContactFormProps) {
 
   const labelStyle = darkTheme
     ? { color: 'rgba(255,248,232,0.55)', fontSize: 12, fontFamily: 'var(--font-sans)', letterSpacing: '0.06em', textTransform: 'uppercase' as const, display: 'block', marginBottom: 6 }
-    : { fontSize: 12, fontFamily: 'var(--font-sans)', letterSpacing: '0.06em', textTransform: 'uppercase' as const, display: 'block', marginBottom: 6 };
+    : { color: 'var(--pf-muted, var(--ink-2))', fontWeight: 600, fontSize: 12, fontFamily: 'var(--font-sans)', letterSpacing: '0.06em', textTransform: 'uppercase' as const, display: 'block', marginBottom: 6 };
 
-  const handleSubmit = async (e: React.MouseEvent<HTMLButtonElement>) => {
+  const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setStatus('sending');
 
-    const payload = {
-      name,
-      email,
-      message,
-    };
-
-    await supabase.from('contact-form').insert(payload);
-
-    setSubmitted(true);
+    try {
+      // Loaded on demand so a missing Supabase config can't take down the page
+      const { supabase } = await import('../supabase/supabase');
+      const { error } = await supabase.from('contact-form').insert({ name, email, message });
+      setStatus(error ? 'failed' : 'sent');
+    } catch {
+      setStatus('failed');
+    }
   }
 
-  if (submitted) {
+  if (status === 'sent') {
     return (
-      <div style={{ color: 'var(--marigold)', fontFamily: 'var(--font-sans)', fontSize: 14 }}>
+      <p role="status" style={{ margin: 0, color: darkTheme ? 'var(--marigold)' : 'var(--pf-accent, var(--ink))', fontFamily: 'var(--font-sans)', fontSize: 18, fontWeight: 600 }}>
         We got it — talk soon.
-      </div>
+      </p>
     );
   }
 
   return (
-    <form style={{ display: 'flex', flexDirection: 'column', gap: 'var(--s-3)' }}>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--s-3)' }}>
+    <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 'var(--s-3)' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 'var(--s-3)' }}>
         <div>
           <label htmlFor="cf-name" style={labelStyle}>Name</label>
           <input
             id="cf-name"
             className="input"
             type="text"
+            autoComplete="name"
             placeholder="Your name"
             required
             style={inputStyle}
@@ -69,6 +69,7 @@ export function ContactForm({ darkTheme = false }: ContactFormProps) {
             id="cf-email"
             className="input"
             type="email"
+            autoComplete="email"
             placeholder="you@your-cave.com"
             required
             style={inputStyle}
@@ -78,20 +79,29 @@ export function ContactForm({ darkTheme = false }: ContactFormProps) {
         </div>
       </div>
       <div>
-        <label htmlFor="cf-message" style={labelStyle}>Message <span style={{ opacity: 0.5 }}>(optional)</span></label>
+        <label htmlFor="cf-message" style={labelStyle}>Message</label>
         <textarea
           id="cf-message"
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           className="input"
+          required
           placeholder="Say hello, ask about a piece, or just tell us what you're hunting for…"
           rows={4}
           style={{ ...inputStyle, width: '100%', resize: 'vertical', fontFamily: 'var(--font-sans)', fontSize: 14 }}
         />
       </div>
       <div>
-        <Button type="submit" onClick={handleSubmit}>Send message</Button>
+        <Button type="submit" disabled={status === 'sending'}>
+          {status === 'sending' ? 'Sending…' : 'Send message'}
+        </Button>
       </div>
+      {status === 'failed' && (
+        <p role="alert" style={{ margin: 0, fontFamily: 'var(--font-sans)', fontSize: 15, lineHeight: 1.5, color: darkTheme ? 'var(--bone)' : 'var(--pf-text, var(--ink))' }}>
+          Sorry, that didn&apos;t send. Please email{' '}
+          <a href="mailto:anna@tulsiandfriends.com" style={{ color: 'inherit', fontWeight: 700 }}>anna@tulsiandfriends.com</a> instead.
+        </p>
+      )}
     </form>
   );
 }
