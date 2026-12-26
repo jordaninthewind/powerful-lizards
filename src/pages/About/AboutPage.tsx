@@ -45,7 +45,7 @@ export default function AboutPage() {
           <p>
             I started in 2023 and work in stoneware and porcelain. The smallest creatures are an
             inch tall, and the tallest is two and a half feet. You can find them
-            at <Link to="/where-to-buy">Locali, Wave Collective and Disco Clayworks</Link>.
+            at <Link to="/where-to-buy">these shops</Link>.
           </p>
 
           <dl className="pf-contact ab-contact">
