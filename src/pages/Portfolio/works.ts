@@ -107,16 +107,16 @@ const SAGES_BANNER: Banner = {
 
 /** Home page grid. With the wide pangolin this fills 3 x 4 on desktop, and full rows of two on phones */
 export const FEATURED_WORKS: Work[] = [
-  MARKET_DISPLAY,
-  SAGE_FLOWER_MOSS,
+  RED_SAGE_CONGREGATION,
   GOOSE_FAMILY,
-  TOAD_WITH_BABIES,
+  GREEN_TOAD_PLAQUE,
+  SAGE_FLOWER_MOSS,
   MOUSE_PAIR,
+  { ...THREE_CATS, wide: undefined },
   TALL_STAR_SAGE,
   RACCOON_SAGE,
-  { ...THREE_CATS, wide: undefined },
   SAGE_TRIO,
-  DUCK_PAIR,
+  MARKET_DISPLAY,
   PANGOLIN_AND_NEWT,
 ];
 
