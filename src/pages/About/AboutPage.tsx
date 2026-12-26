@@ -22,6 +22,7 @@ export default function AboutPage() {
 
           <p>
             I&apos;m Anna Brown, and I make ceramic creatures in the Outer Richmond in San Francisco.
+            Some wear robes, some carry flowers, some clasp their hands sweetly.
           </p>
           <p>
             Tulsi and Friends began as a homage to my dog, Tulsi: a one-in-infinity creature who taught me

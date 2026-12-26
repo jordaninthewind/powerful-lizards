@@ -77,9 +77,9 @@ const MOUSE_PAIR = work('mouse-pair', 'Mouse Pair',
 const MOUSE_TRIO = work('mouse-trio', 'Mouse Trio',
   'Three small grey ceramic mice holding hearts');
 const DUCK_PAIR = work('duck-pair', 'Duck Pair',
-  'Two ceramic ducks wearing knitted-look scarves, side by side');
+  'Two ceramic ducks wearing regal collars, side by side');
 const GOOSE_FAMILY = work('goose-family', 'Goose Family',
-  'Two white ceramic geese in sweaters with three yellow goslings');
+  'Two white ceramic geese in regal collars with three yellow goslings');
 const GOOSE_RING_DISH = work('goose-ring-dish', 'Goose Ring Dish',
   'A scalloped green ring dish with a little goose in the middle and rings resting on it');
 const TOAD_WITH_BABIES = work('toad-with-babies', 'Toad with Babies',
